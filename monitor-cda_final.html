@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard CDA Final - ECO LIFE SRL | SCAN</title>
+    <!-- Librerie Esterne -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="./css/print.css" rel="stylesheet" media="print">
+    <link href="./css/monitor_cda.css" rel="stylesheet">
+
+</head>
+<body>
+
+   <!-- Sidebar -->
+    <aside class="sidebar no-print">
+         <div class="sidebar-header">   <img src="assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;">
+ <h5>ECO LIFE SRL</h5> </div>
+         <ul class="sidebar-nav flex-grow-1">
+             <li class="nav-item"> <a class="nav-link active" href="monitor-cda_final.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Overview CDA </a> </li>
+             <!-- Link Interni alla Pagina -->
+             <li class="nav-item"> <a class="nav-link" href="#kpi-section"> <i class="fas fa-key fa-fw"></i> KPI Principali </a> </li>
+             <li class="nav-item"> <a class="nav-link" href="#charts-section"> <i class="fas fa-chart-pie fa-fw"></i> Grafici Chiave </a> </li>
+             <li class="nav-item"> <a class="nav-link" href="#alerts-section"> <i class="fas fa-bell fa-fw"></i> Alert e Rischi </a> </li>
+             <li class="nav-item"> <a class="nav-link" href="#details-accordion"> <i class="fas fa-layer-group fa-fw"></i> Approfondimenti </a> </li>
+             <li class="nav-item"> <a class="nav-link" href="#actions-summary"> <i class="fas fa-tasks fa-fw"></i> Azioni Prioritarie </a> </li>
+             <li class="nav-item"> <a class="nav-link" href="index.html"> <i class="fas fa-home fa-fw"></i> Torna alla home </a> </li>
+         </ul>
+         <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+     </aside>
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                 <h5 class="mb-0">Dashboard Esecutiva CDA</h5>
+                 <p class="mb-0">ECO LIFE SRL | <span class="report-date">08 Agosto 2025</span></p>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">ECO LIFE SRL</span></h1>
+            <p class="text-center mb-0">Dashboard Esecutiva CDA | <span class="report-date">08 Agosto 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Dashboard CDA -->
+        <div class="dashboard-container">
+
+            <!-- Executive Summary Card (Updated for ECO LIFE SRL) -->
+            <div class="card executive-summary-card mb-4 report-section">
+                 <div class="card-body">
+                     <div class="row align-items-center">
+                         <div class="col-lg-8">
+                             <h4 class="card-title mb-3" style="color: var(--primary);"><i class="fas fa-info-circle me-2"></i>Executive Summary</h4>
+                             <p class="mb-2">L'analisi finanziaria di ECO LIFE SRL evidenzia un <strong>profilo di rischio basso (IRP 86,56)</strong>, con un'azienda classificata come STAR che mantiene un buon equilibrio patrimoniale. L'EBITDA margin del 15,97% è significativamente superiore alla media di settore, con un Leanus Score "2 - Buono" (18,47).</p>
+                             <p class="mb-0 text-warning">Le <strong>aree di criticità</strong> includono il <strong>cash flow operativo insufficiente</strong> (3,54% dei ricavi), i <strong>tempi di incasso elevati</strong> (DSO 200 giorni) e l'<strong>elevata incidenza dei crediti commerciali</strong> (64,5% del totale attivo). Gli interventi proposti possono migliorare significativamente la generazione di cassa e la sostenibilità finanziaria.</p>
+                         </div>
+                         <div class="col-lg-4 text-center mt-3 mt-lg-0">
+                              <h6 class="card-title-small mb-1">Indice Rischio (IRP)</h6>
+                              <!-- IRP ECO LIFE SRL -->
+                              <div class="irp-score-circle risk-low mx-auto" style="width: 110px; height: 110px; border-width: 4px;">
+    <span class="irp-score-value" style="font-size: 2.8rem;">86,6</span>
+    <span class="irp-score-max" style="font-size: 0.7rem;">/ 100</span>
+</div>
+<div class="irp-category-text text-success mt-1" style="font-size: 1rem;">
+    Rischio Basso <span class="status-badge bg-success">A</span>
+</div>
+                            
+                             <a href="report/irp_dettaglio.html" target="_blank" class="btn btn-link btn-sm p-0 mt-1 small">Dettaglio IRP</a>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+
+             <!-- Sezione KPI Principali V4 (8 KPI - Updated for ECO LIFE SRL) -->
+             <section id="kpi-section" class="report-section">
+                  <h4 class="section-title small"><i class="fas fa-key me-2"></i>INDICATORI CHIAVE</h4>
+                   <div class="row gy-4">
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-euro-sign"></i></span> <div class="kpi-content"> <div class="kpi-title">Ricavi</div> <div class="kpi-value">€ 1,15 M</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> +36,77% YoY</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-percent"></i></span> <div class="kpi-content"> <div class="kpi-title">EBITDA Margin</div> <div class="kpi-value">15,97%</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> +61,67 p.p.</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-chart-line"></i></span> <div class="kpi-content"> <div class="kpi-title">EBITDA</div> <div class="kpi-value">€ 184 K</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> +147,73% YoY</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-coins"></i></span> <div class="kpi-content"> <div class="kpi-title">Utile Netto</div> <div class="kpi-value">€ 115 K</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> +213,40%</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-balance-scale-right"></i></span> <div class="kpi-content"> <div class="kpi-title">PFN / EBITDA</div> <div class="kpi-value">-0,66x</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> Ottimo</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-landmark"></i></span> <div class="kpi-content"> <div class="kpi-title">Leva (D/E)</div> <div class="kpi-value">0,00x</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> Ottima</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-success"><i class="fas fa-hourglass-half"></i></span> <div class="kpi-content"> <div class="kpi-title">Ciclo Circolante</div> <div class="kpi-value">-62 gg</div> <div class="kpi-trend trend-up"><i class="fas fa-arrow-down"></i> -6 gg</div> </div> </div> </div>
+                      <div class="col-lg-3 col-md-6"> <div class="kpi-card-v4"> <span class="icon-circle bg-icon-warning"><i class="fas fa-water"></i></span> <div class="kpi-content"> <div class="kpi-title">Cash Flow Operativo</div> <div class="kpi-value">€ 41 K</div> <div class="kpi-trend trend-down text-warning"><i class="fas fa-arrow-down"></i> 3,54% Ricavi</div> </div> </div> </div>
+                 </div>
+             </section>
+
+             <!-- Sezione Alert Principali (Updated for ECO LIFE SRL) -->
+             <section id="alerts-section" class="report-section">
+                 <h4 class="section-title small"><i class="fas fa-bell me-2 text-warning"></i>ALERT PRINCIPALI</h4>
+                 <div class="row">
+                     <div class="col-lg-6 mb-4">
+                         <div class="alert-card alert-warning">
+                             <i class="fas fa-water alert-icon"></i>
+                             <div>
+                                 <h5>Cash Flow Operativo Insufficiente <span class="badge bg-warning ms-2 text-dark">Attenzione</span></h5>
+                                 <p>Il cash flow operativo è pari a €40.742 (3,54% dei ricavi), significativamente inferiore al benchmark di settore (>8%), segnalando una criticità nella conversione dei margini in liquidità.</p>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="col-lg-6 mb-4">
+                         <div class="alert-card alert-danger">
+                             <i class="fas fa-clock alert-icon"></i>
+                             <div>
+                                 <h5>Tempi di Incasso Elevati <span class="badge bg-danger ms-2">Critico</span></h5>
+                                 <p>DSO pari a 200 giorni, significativamente superiore alla media di settore (60-75 giorni), con crediti commerciali che rappresentano il 64,5% del totale attivo.</p>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="col-lg-6 mb-4">
+                         <div class="alert-card alert-warning">
+                              <i class="fas fa-users alert-icon"></i>
+                              <div>
+                                   <h5>Struttura Operativa Leggera <span class="badge bg-warning ms-2 text-dark">Attenzione</span></h5>
+                                   <p>Costo del personale limitato (€16.996, 1,48% dei ricavi) con soli 2 dipendenti, potenzialmente insufficiente per supportare la crescita futura.</p>
+                              </div>
+                         </div>
+                     </div>
+                      <div class="col-lg-6 mb-4">
+                          <div class="alert-card alert-warning">
+                               <i class="fas fa-random alert-icon"></i>
+                               <div>
+                                   <h5>Volatilità Storica Performance <span class="badge bg-warning ms-2 text-dark">Attenzione</span></h5>
+                                   <p>Significativa oscillazione dei risultati nei periodi analizzati, con passaggio da Leanus Score "Pessimo" (7) nel 2023 a "Buono" (18,47) nel 2024.</p>
+                               </div>
+                          </div>
+                      </div>
+                 </div>
+             </section>
+
+             <!-- Sezione Grafici Chiave CDA (Updated for ECO LIFE SRL) -->
+             <section id="charts-section" class="report-section">
+                   <h4 class="section-title small"><i class="fas fa-chart-pie me-2"></i>GRAFICI CHIAVE</h4>
+                   <div class="row">
+                       <div class="col-lg-6 mb-4">
+                            <div class="dashboard-card chart-card">
+                                <h6 class="card-title-modern">Trend Economico (Ricavi/EBITDA)</h6>
+                                <div class="chart-container-cda" style="height: 350px;">
+                                     <canvas id="trendRicaviEbitdaChart"></canvas>
+                                 </div>
+                            </div>
+                       </div>
+                       <div class="col-lg-6 mb-4">
+                            <div class="dashboard-card chart-card">
+                                <h6 class="card-title-modern">Redditività e Leva (ROE/ROI/D:E)</h6>
+                                <div class="chart-container-cda" style="height: 350px;">
+                                      <canvas id="trendPfnEbitdaChart"></canvas>
+                                 </div>
+                            </div>
+                       </div>
+                        <!-- Grafico Ciclo Circolante -->
+                         <div class="col-lg-6 mb-4">
+                            <div class="dashboard-card chart-card">
+                                <h6 class="card-title-modern">Evoluzione Ciclo Circolante (Giorni)</h6>
+                                <div class="chart-container-cda" style="height: 350px;">
+                                     <canvas id="trendWorkingCapitalChart"></canvas>
+                                </div>
+                            </div>
+                       </div>
+                        <div class="col-lg-6 mb-4">
+                           <div class="dashboard-card chart-card">
+                               <h6 class="card-title-modern">Generazione Cassa Operativa (% Ricavi)</h6>
+                               <div class="chart-container-cda" style="height: 350px;">
+                                    <canvas id="trendCashFlowOpChart"></canvas>
+                               </div>
+                           </div>
+                      </div>
+                   </div>
+              </section>
+
+             <!-- SEZIONI DI DETTAGLIO CON ACCORDION (Updated for ECO LIFE SRL) -->
+             <h2 class="section-title mt-5" id="details-accordion"><i class="fas fa-layer-group me-2"></i>Approfondimenti Dettagliati</h2>
+             <div class="accordion report-section" id="cdaDetailsAccordion">
+
+                 <!-- 1. Dettaglio Performance Economica -->
+                 <div class="accordion-item">
+                     <h2 class="accordion-header" id="headingEconomic"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEconomic" aria-expanded="false" aria-controls="collapseEconomic"> <i class="fas fa-chart-line me-2"></i> Performance Economica<span class="badge bg-success ms-2">Eccellente</span> </button> </h2>
+                     <div id="collapseEconomic" class="accordion-collapse collapse" aria-labelledby="headingEconomic" data-bs-parent="#cdaDetailsAccordion">
+                         <div class="accordion-body">
+                              <!-- Contenuto per ECO LIFE SRL -->
+                              <h6>Principali indicatori economici</h6>
+                              <div class="table-responsive mb-3"><table class="table table-sm table-striped">
+                                  <tbody><tr><td>Ricavi</td><td class="value-highlight">€1.150.734</td><td><i class="fas fa-arrow-up text-success"></i> +36,77%</td></tr><tr><td>EBITDA</td><td class="value-highlight">€183.717 (15,97%)</td><td><i class="fas fa-arrow-up text-success"></i> +147,73%</td></tr><tr><td>EBIT</td><td class="value-highlight">€181.085 (15,74%)</td><td><i class="fas fa-arrow-up text-success"></i> +146,97%</td></tr><tr><td>Utile Netto</td><td class="value-highlight">€115.211 (10,01%)</td><td><i class="fas fa-arrow-up text-success"></i> +213,40%</td></tr><tr><td>Margine di Contribuzione</td><td class="value-highlight">17,44%</td><td><i class="fas fa-arrow-up text-success"></i> +152,80%</td></tr><tr><td>Break-Even Point</td><td class="value-highlight">€112.532</td><td><span class="badge bg-success">90,22% margine</span></td></tr></tbody>
+                              </table></div>
+                              <h6>Indici di redditività</h6>
+                              <div class="table-responsive mb-3"><table class="table table-sm table-striped">
+                                   <tbody><tr><td>ROE</td><td class="value-highlight">51,21%</td><td><i class="fas fa-arrow-up text-success"></i> +17,72 p.p.</td><td><span class="badge bg-success">Eccellente</span> (>15%)</td></tr><tr><td>ROI</td><td class="value-highlight">175,03%</td><td><i class="fas fa-arrow-up text-success"></i> n.s.</td><td><span class="badge bg-success">Eccellente</span> (>10%)</td></tr><tr><td>ROS</td><td class="value-highlight">15,74%</td><td><i class="fas fa-arrow-up text-success"></i> +61,54 p.p.</td><td><span class="badge bg-success">Eccellente</span> (>8%)</td></tr><tr><td>Turnover Capitale</td><td class="value-highlight">11,12x</td><td><i class="fas fa-arrow-down text-danger"></i> -46,12x</td><td><span class="badge bg-success">Eccellente</span> (>1,5x)</td></tr><tr><td>EBIT/Oneri Fin.</td><td class="value-highlight">57,82x</td><td><i class="fas fa-arrow-up text-success"></i> n.s.</td><td><span class="badge bg-success">Eccellente</span> (>5x)</td></tr><tr><td>Costo Medio Debito</td><td class="value-highlight">n.a.</td><td><i class="fas fa-equals text-secondary"></i> n.a.</td><td><span class="badge bg-success">Assenza debiti</span></td></tr></tbody>
+                              </table></div>
+                              <h6 class="mt-3">Evoluzione Conto Economico (Dettaglio)</h6>
+                              <div class="table-responsive"><table class="table table-sm table-striped table-hover">
+                                  <thead class="table-light"><tr><th>Voce</th><th class="text-end">2022 (€)</th><th class="text-end">2023 (€)</th><th class="text-end">2024 (€)</th><th class="text-end">Var % 23-24</th></tr></thead>
+                                  <tbody><tr><td>Ricavi</td><td class="text-end">879K</td><td class="text-end">841K</td><td class="text-end">1.151K</td><td class="text-end text-success">+36,8%</td></tr><tr><td>Acquisti</td><td class="text-end">-202K</td><td class="text-end">-286K</td><td class="text-end">-40K</td><td class="text-end text-success">-86,1%</td></tr><tr><td>Valore Aggiunto</td><td class="text-end">678K</td><td class="text-end">555K</td><td class="text-end">1.111K</td><td class="text-end text-success">+100,2%</td></tr><tr><td>Costi variabili</td><td class="text-end">-654K</td><td class="text-end">-935K</td><td class="text-end">-910K</td><td class="text-end text-success">-2,7%</td></tr><tr><td>MdC</td><td class="text-end">23K</td><td class="text-end">-380K</td><td class="text-end">201K</td><td class="text-end text-success">+152,8%</td></tr><tr><td>Costi fissi</td><td class="text-end">0K</td><td class="text-end">-5K</td><td class="text-end">-17K</td><td class="text-end text-danger">+258,6%</td></tr><tr class="table-success fw-bold"><td>EBITDA</td><td class="text-end">23K</td><td class="text-end">-385K</td><td class="text-end">184K</td><td class="text-end text-success">+147,7%</td></tr><tr><td>Amm.ti/Svalut.</td><td class="text-end">0K</td><td class="text-end">-1K</td><td class="text-end">-3K</td><td class="text-end text-danger">+286,5%</td></tr><tr><td>EBIT</td><td class="text-end">23K</td><td class="text-end">-386K</td><td class="text-end">181K</td><td class="text-end text-success">+147,0%</td></tr><tr><td>Componenti straordinarie</td><td class="text-end">1K</td><td class="text-end">437K</td><td class="text-end">-19K</td><td class="text-end text-danger">-104,3%</td></tr><tr><td>Gest. Finanziaria</td><td class="text-end">-3K</td><td class="text-end">0K</td><td class="text-end">-3K</td><td class="text-end text-danger">+758,1%</td></tr><tr><td>EBT</td><td class="text-end">21K</td><td class="text-end">51K</td><td class="text-end">159K</td><td class="text-end text-success">+212,3%</td></tr><tr><td>Imposte</td><td class="text-end">-6K</td><td class="text-end">-14K</td><td class="text-end">-44K</td><td class="text-end text-danger">+209,5%</td></tr><tr class="table-success fw-bold"><td>Utile Netto</td><td class="text-end">15K</td><td class="text-end">37K</td><td class="text-end">115K</td><td class="text-end text-success">+213,4%</td></tr></tbody>
+                              </table></div>
+                              <div class="row mt-3"> <div class="col-md-6"><div class="alert alert-success small p-2"><h6>Punti di forza:</h6><ul><li>EBITDA margin eccellente (15,97%)</li><li>Forte crescita ricavi (+36,77%)</li><li>ROI straordinario (175,03%)</li><li>Break-even favorevole (90,22% margine)</li></ul></div></div> <div class="col-md-6"><div class="alert alert-danger small p-2"><h6>Aree di miglioramento:</h6><ul><li>Costo del personale limitato (1,48%)</li><li>Volatilità storica performance</li><li>Cash flow operativo/ricavi insufficiente</li><li>Componenti straordinarie negative</li></ul></div></div></div>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Dettaglio Struttura Patrimoniale -->
+                  <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingAssets"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAssets" aria-expanded="false" aria-controls="collapseAssets"> <i class="fas fa-landmark me-2"></i> Struttura Patrimoniale <span class="badge bg-success ms-2">Ottima</span></button> </h2>
+                      <div id="collapseAssets" class="accordion-collapse collapse" aria-labelledby="headingAssets" data-bs-parent="#cdaDetailsAccordion">
+                          <div class="accordion-body">
+                               <!-- Contenuto per ECO LIFE SRL -->
+                               <div class="row mb-4">
+                                  <div class="col-md-6"><h6>Stato Patrimoniale Sintetico (Impieghi)</h6><table class="table table-sm table-striped"><tbody><tr><td>Attivo Fisso Netto</td><td class="value-highlight">€15,8K</td><td><i class="fas fa-arrow-up text-danger"></i> +281,0%</td></tr><tr><td>- Imm. materiali</td><td>€15,8K</td><td><i class="fas fa-arrow-up text-danger"></i> +281,0%</td></tr><tr><td>- Imm. immateriali</td><td>€0K</td><td><i class="fas fa-equals text-secondary"></i> 0%</td></tr><tr><td>- Imm. finanziarie</td><td>€0K</td><td><i class="fas fa-equals text-secondary"></i> 0%</td></tr><tr><td>Capitale Circolante</td><td class="value-highlight">€971,9K</td><td><i class="fas fa-arrow-up text-danger"></i> +190,1%</td></tr><tr><td>- Crediti comm.</td><td>€637,1K</td><td><i class="fas fa-arrow-up text-danger"></i> +8425,5%</td></tr><tr><td>- Rimanenze</td><td>€0K</td><td><i class="fas fa-equals text-secondary"></i> 0%</td></tr><tr><td>- Debiti comm.</td><td>-€690,5K</td><td><i class="fas fa-arrow-up text-danger"></i> +240,0%</td></tr><tr class="table-primary fw-bold"><td>Capitale Investito Netto</td><td class="value-highlight">€103,5K</td><td><i class="fas fa-arrow-up text-danger"></i> +604,1%</td></tr></tbody></table></div>
+                                  <div class="col-md-6"><h6>Struttura delle Fonti</h6><table class="table table-sm table-striped"><tbody><tr><td>Patrimonio Netto</td><td class="value-highlight">€225,0K</td><td><i class="fas fa-arrow-up text-success"></i> +105,0%</td></tr><tr><td>PFN</td><td class="value-highlight">-€121,5K</td><td><i class="fas fa-arrow-up text-success"></i> +27,8%</td></tr><tr><td>- Debiti finanziari</td><td>€0K</td><td><i class="fas fa-equals text-secondary"></i> 0%</td></tr><tr><td>- Liquidità</td><td>€121,5K</td><td><i class="fas fa-arrow-up text-success"></i> +27,8%</td></tr><tr class="table-primary fw-bold"><td>Totale Fonti</td><td class="value-highlight">€103,5K</td><td><i class="fas fa-arrow-up text-danger"></i> +604,1%</td></tr></tbody></table></div>
+                               </div>
+                               <h6>Indici di Solidità Patrimoniale</h6>
+                               <div class="table-responsive"><table class="table table-sm table-striped table-hover">
+                                   <thead class="table-light"><tr><th>Indice</th><th>Formula</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Valutazione</th></tr></thead>
+                                   <tbody><tr><td>Autonomia Fin.</td><td>PN / Tot Passivo</td><td class="text-end">10,7%</td><td class="text-end">32,4%</td><td class="text-end">22,8%</td><td><span class="status-badge bg-warning text-dark">Sufficiente</span></td></tr><tr><td>Cop. Immob.</td><td>PN/AF</td><td class="text-end">22,88</td><td class="text-end">26,45</td><td class="text-end">14,23</td><td><span class="status-badge bg-success">Eccellente</span></td></tr><tr><td>Struttura Primario</td><td>PN / AF</td><td class="text-end">22,88</td><td class="text-end">26,45</td><td class="text-end">14,23</td><td><span class="status-badge bg-success">Eccellente</span></td></tr><tr><td>Struttura Secondario</td><td>(PN+PConsolidate)/AF</td><td class="text-end">22,88</td><td class="text-end">26,47</td><td class="text-end">14,29</td><td><span class="status-badge bg-success">Eccellente</span></td></tr><tr><td>Leva Finanziaria (D/E)</td><td>Debt Fin / PN</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td><span class="status-badge bg-success">Ottima</span></td></tr><tr><td>PFN/EBITDA</td><td>PFN / EBITDA</td><td class="text-end">-1,52</td><td class="text-end">n.a.</td><td class="text-end">-0,66</td><td><span class="status-badge bg-success">Eccellente</span></td></tr></tbody>
+                               </table></div>
+                               <div class="row mt-3"> <div class="col-md-6"><div class="alert alert-success small p-2"><h6>Punti di forza:</h6><ul><li>Assenza totale di debiti finanziari</li><li>Posizione di liquidità eccellente (€121,5K)</li><li>Copertura immobilizzazioni eccezionale (14,23x)</li><li>Forte capacità di autofinanziamento</li></ul></div></div> <div class="col-md-6"><div class="alert alert-warning small p-2"><h6>Aree di attenzione:</h6><ul><li>Elevata concentrazione crediti commerciali (64,5%)</li><li>Tempi di incasso elevati (200 giorni)</li><li>Forte dipendenza dal debito commerciale (69,9%)</li><li>Limitati investimenti in immobilizzazioni (1,6%)</li></ul></div></div></div>
+                          </div>
+                      </div>
+                  </div>
+
+                 <!-- Dettaglio Situazione Finanziaria e Flussi -->
+                  <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingFinancial"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFinancial" aria-expanded="false" aria-controls="collapseFinancial"> <i class="fas fa-university me-2"></i> Situazione Finanziaria e Flussi<span class="badge bg-success ms-2">Ottima</span> </button> </h2>
+                      <div id="collapseFinancial" class="accordion-collapse collapse" aria-labelledby="headingFinancial" data-bs-parent="#cdaDetailsAccordion">
+                          <div class="accordion-body">
+                              <!-- Contenuto per ECO LIFE SRL -->
+                               <div class="row mb-4">
+                                   <div class="col-md-6"><h6>Indicatori Sostenibilità Debito</h6><table class="table table-sm table-striped"><tbody><tr><td>PFN/EBITDA</td><td class="value-highlight">-0,66</td><td><span class="badge bg-success">Eccellente</span></td></tr><tr><td>Leva (D/E)</td><td class="value-highlight">0,00</td><td><span class="badge bg-success">Ottima</span></td></tr><tr><td>DSCR</td><td class="value-highlight">38,29</td><td><span class="badge bg-success">Eccellente</span></td></tr><tr><td>Oneri Fin./Ricavi</td><td class="value-highlight">0,27%</td><td><span class="badge bg-success">Ottimo</span></td></tr><tr><td>CF Op./Ricavi</td><td class="value-highlight">3,54%</td><td><span class="badge bg-warning text-dark">Insufficiente</span></td></tr><tr><td>EBIT/Oneri Fin.</td><td class="value-highlight">57,82</td><td><span class="badge bg-success">Eccellente</span></td></tr></tbody></table></div>
+                                   <div class="col-md-6"><h6>Posizione Finanziaria Netta</h6><table class="table table-sm table-striped"><tbody><tr><td>Debiti finanziari</td><td class="value-highlight">€0</td><td><i class="fas fa-equals text-secondary"></i> 0%</td></tr><tr><td>Liquidità</td><td class="value-highlight">€121.512</td><td><i class="fas fa-arrow-up text-success"></i> +27,8%</td></tr><tr class="table-success fw-bold"><td>PFN</td><td class="value-highlight">-€121.512</td><td><i class="fas fa-arrow-up text-success"></i> +27,8%</td></tr></tbody></table></div>
+                               </div>
+                                <h6 class="mt-3">Capacità di Indebitamento</h6>
+                                <div class="table-responsive"><table class="table table-sm table-striped">
+                                     <thead class="table-light"><tr><th>Indicatore</th><th class="text-end">Valore</th><th>Interpretazione</th></tr></thead>
+                                     <tbody><tr><td>Capacità teorica indebitamento incrementale</td><td class="text-end text-success">€211.000</td><td>Significativa capacità di assumere nuovo debito</td></tr><tr><td>Stress test - Riduzione ricavi che rende EBIT=0</td><td class="text-end">-90,22%</td><td>Eccellente resilienza a cali di fatturato</td></tr><tr><td>Stress test - Aumento costi fissi che rende EBIT=0</td><td class="text-end">+1.065,46%</td><td>Straordinaria resilienza a shock di costo</td></tr>
+                                     <tr class="table-success fw-bold"><td>DSCR (Debt Service Coverage Ratio)</td><td class="text-end text-success">38,29</td><td>Eccellente - ampiamente superiore ai criteri bancari</td></tr><tr><td>Probabilità di Default (MCC)</td><td class="text-end text-success">1,02%</td><td>Molto bassa - FASCIA "2"</td></tr><tr class="table-success fw-bold"><td>Leanus Score</td><td class="text-end text-success">18,47</td><td>Profilo "2 - Buono"</td></tr></tbody>
+                                </table></div>
+                               <div class="row mt-3"> <div class="col-md-6"><div class="alert alert-success small p-2"><h6>Punti di forza:</h6><ul><li>PFN negativa (surplus di liquidità)</li><li>Assenza di debiti finanziari</li><li>DSCR eccellente (38,29)</li><li>Z-Score eccezionale (17,42)</li></ul></div></div> <div class="col-md-6"><div class="alert alert-warning small p-2"><h6>Aree di attenzione:</h6><ul><li>Cash Flow Operativo/Ricavi insufficiente (3,54%)</li><li>Oneri finanziari presenti (€3.132) nonostante assenza di debiti</li><li>Volatilità storica delle performance</li><li>Limitata diversificazione del business</li></ul></div></div></div>
+                          </div>
+                      </div>
+                   </div>
+
+                  <!-- Dettaglio Capitale Circolante -->
+                  <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingCapital"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCapital" aria-expanded="false" aria-controls="collapseCapital"> <i class="fas fa-sync-alt me-2"></i> Capitale Circolante <span class="badge bg-warning ms-2 text-dark">Attenzione</span> </button> </h2>
+                      <div id="collapseCapital" class="accordion-collapse collapse" aria-labelledby="headingCapital" data-bs-parent="#cdaDetailsAccordion">
+                          <div class="accordion-body">
+                              <!-- Contenuto per ECO LIFE SRL -->
+                              <div class="row mb-4">
+                                  <div class="col-md-6"><h6>Ciclo del Capitale Circolante</h6><table class="table table-sm table-striped"><tbody>
+<tr><td>Giorni Clienti (DSO)</td><td class="value-highlight">200 gg</td><td class="text-danger"><i class="fas fa-arrow-up"></i> +196 gg</td><td><span class="badge bg-danger">Critico</span></td></tr><tr><td>Giorni Magazzino (DIO)</td><td class="value-highlight">0 gg</td><td class="text-success"><i class="fas fa-equals"></i> 0 gg</td><td><span class="badge bg-success">Ottimo</span></td></tr><tr><td>Giorni Fornitori (DPO)</td><td class="value-highlight">262 gg</td><td class="text-success"><i class="fas fa-arrow-up"></i> +202 gg</td><td><span class="badge bg-warning text-dark">Elevato</span></td></tr><tr class="table-success fw-bold"><td>Ciclo del Circolante</td><td class="value-highlight">-62 gg</td><td class="text-success"><i class="fas fa-arrow-down"></i> -6 gg</td><td><span class="badge bg-success">Ottimo</span></td></tr></tbody></table></div>
+                                  <div class="col-md-6"><h6>Test di Congruità Componenti</h6><table class="table table-sm table-striped"><tbody><tr><td>Crediti vs benchmark</td><td class="value-highlight">200 gg vs 65 gg</td><td class="text-danger">Eccesso di 135 gg (€431.460)</td></tr><tr><td>Debiti vs benchmark</td><td class="value-highlight">262 gg vs 85 gg</td><td class="text-warning">Eccesso di 177 gg (€467.103)</td></tr><tr><td>Working Capital/Ricavi</td><td class="value-highlight">-4,64%</td><td class="text-success">Ottimo (finanziamento dai fornitori)</td></tr></tbody></table></div>
+                              </div>
+                              <h6>Evoluzione Capitale Circolante</h6>
+                              <div class="table-responsive"><table class="table table-sm table-striped">
+                                  <thead class="table-light"><tr><th>Componente</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Variazione</th></tr></thead>
+                                  <tbody><tr><td>Crediti Clienti</td><td class="text-end">€217K</td><td class="text-end">€7K</td><td class="text-end">€637K</td><td><span class="badge bg-danger">+€630K</span></td></tr><tr><td>Rimanenze</td><td class="text-end">€0K</td><td class="text-end">€0K</td><td class="text-end">€0K</td><td><span class="badge bg-secondary">€0K</span></td></tr><tr><td>Debiti Fornitori</td><td class="text-end">€593K</td><td class="text-end">€203K</td><td class="text-end">€691K</td><td><span class="badge bg-success">+€488K</span></td></tr><tr><td>Altri Debiti</td><td class="text-end">€19K</td><td class="text-end">€26K</td><td class="text-end">€71K</td><td><span class="badge bg-success">+€45K</span></td></tr></tbody>
+                              </table></div>
+                              <div class="alert alert-warning mt-3 small p-2"><h5>Criticità del circolante:</h5><ul><li>Tempi di incasso eccessivi (DSO 200 giorni)</li><li>Incremento anomalo dei crediti commerciali (+8.425,5%)</li><li>Tempi di pagamento fornitori molto dilatati (262 giorni)</li><li>Cash Flow Operativo/Ricavi insufficiente (3,54%)</li></ul></div>
+                          </div>
+                      </div>
+                  </div>
+
+                  <!-- Dettaglio Rischi -->
+                   <div class="accordion-item">
+                       <h2 class="accordion-header" id="headingRisk"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRisk" aria-expanded="false" aria-controls="collapseRisk"> <i class="fas fa-exclamation-triangle me-2"></i> Profilo di Rischio <span class="badge bg-success ms-2">Basso</span></button> </h2>
+                       <div id="collapseRisk" class="accordion-collapse collapse" aria-labelledby="headingRisk" data-bs-parent="#cdaDetailsAccordion">
+                           <div class="accordion-body">
+                               <!-- Contenuto per ECO LIFE SRL -->
+                                <div class="row">
+                                   <div class="col-md-6"><h6>Indice Rischio Ponderato (IRP)</h6><p>Valore: <strong>86,56 / 100</strong> <span class="badge bg-success">CATEGORIA A</span></p>
+<table class="table table-sm">
+    <tr><td>Component Score</td><td class="text-end">97,00</td></tr>
+    <tr><td>Leanus Score Norm.</td><td class="text-end">87,50</td></tr>
+    <tr><td>MCC Rating Norm.</td><td class="text-end">89,80</td></tr>
+    <tr><td>Z-Score Norm.</td><td class="text-end">58,43</td></tr>
+</table>
+<p class="text-muted small">L'azienda presenta un profilo di rischio basso con solidità eccellente, pur in presenza di alcune aree di attenzione.</p>
+</div>
+                                   <div class="col-md-6"><h6>Modelli di Rating</h6><table class="table table-sm"><tbody><tr><td>Z-Score Altman</td><td class="value-highlight">17,42</td><td><span class="badge bg-success">Zona Sicura</span></td></tr><tr><td>PD (MCC)</td><td class="value-highlight">1,02%</td><td><span class="badge bg-success">Fascia 2</span></td></tr><tr><td>Leanus Score</td><td class="value-highlight">18,47 - Buono</td><td><span class="badge bg-success">Buono</span></td></tr><tr><td>DSCR</td><td class="value-highlight">38,29</td><td><span class="badge bg-success">Eccellente</span></td></tr><tr><td>IRP Finale</td><td class="value-highlight">86,56</td><td><span class="badge bg-success">Categoria A</span></td></tr></tbody></table></div>
+                                </div>
+                                <h6 class="mt-3">Stress Test Sintesi</h6>
+                                <p class="small">Resistenza Ricavi: -90,22% | Resistenza Costi: +1.065,46% | Liquidità critica: +39gg variazione DSO</p>
+                                <div class="row mt-3"><div class="col-md-6"><div class="alert alert-success small p-2"><h6>Punti di forza:</h6><ul><li>Z-Score eccezionale (17,42)</li><li>Eccellente marginalità operativa (15,97%)</li><li>Assenza di debiti finanziari</li><li>ROI straordinario (175,03%)</li><li>Break-even favorevole</li></ul></div></div><div class="col-md-6"><div class="alert alert-warning small p-2"><h6>Red Flags:</h6><ul><li>Tempi di incasso elevati (200 giorni)</li><li>Elevata concentrazione crediti commerciali</li><li>Cash flow operativo/ricavi insufficiente</li><li>Struttura operativa leggera (2 dipendenti)</li></ul></div></div></div>
+                           </div>
+                       </div>
+                   </div>
+
+                  <!-- Dettaglio Azioni Raccomandate -->
+                   <div class="accordion-item">
+                       <h2 class="accordion-header" id="headingActions"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseActions" aria-expanded="false" aria-controls="collapseActions"> <i class="fas fa-lightbulb me-2"></i> Piano d'Azione </button> </h2>
+                       <div id="collapseActions" class="accordion-collapse collapse" aria-labelledby="headingActions" data-bs-parent="#cdaDetailsAccordion">
+                           <div class="accordion-body">
+                               <!-- Contenuto per ECO LIFE SRL -->
+                               <div class="action-item priority-high"><h6>PRIORITÀ ALTA: Ottimizzazione Gestione Crediti</h6><div class="action-detail"><strong>1a. Gestione crediti:</strong> Riduzione DSO da 200 a 90-120 giorni con liberazione di circa €300.000-€350.000 di liquidità.</div><div class="action-detail"><strong>1b. Policy credit management:</strong> Implementazione sistema strutturato con tempistiche predefinite e incentivi per pagamenti anticipati.</div></div>
+                               <div class="action-item priority-high"><h6>PRIORITÀ ALTA: Miglioramento Cash Flow Operativo</h6><div class="action-detail"><strong>2a. Ottimizzazione ciclo operativo:</strong> Incremento Cash Flow Operativo/Ricavi dal 3,54% all'8-10%.</div><div class="action-detail"><strong>2b. Efficienza processi:</strong> Miglioramento conversione EBITDA in cash flow dal 22,2% al >50%.</div></div>
+                               <div class="action-item priority-medium"><h6>PRIORITÀ MEDIA: Rafforzamento Struttura Organizzativa</h6><div class="action-detail"><strong>3a. Internalizzazione competenze chiave:</strong> Assunzioni strategiche per ridurre dipendenza da collaboratori esterni.</div><div class="action-detail"><strong>3b. Potenziamento controllo gestione:</strong> Implementazione KPI e dashboard di monitoraggio performance.</div></div>
+                               <div class="action-item priority-medium"><h6>PRIORITÀ MEDIA: Diversificazione Clientela</h6><div class="action-detail"><strong>4a. Piano commerciale:</strong> Sviluppo strategia per acquisizione nuovi clienti e riduzione concentrazione.</div><div class="action-detail"><strong>4b. Servizi ricorrenti:</strong> Implementazione modelli di business basati su abbonamento/SaaS per stabilizzare ricavi.</div></div>
+                               <div class="row mt-4"><div class="col-md-6"><div class="alert alert-success"><h6>Impatto Stimato:</h6><ul><li>Liberazione liquidità: €300-350K</li><li>Incremento cash flow: €50-70K/anno</li><li>Miglioramento stabilità ricavi</li><li>Riduzione rischio concentrazione</li></ul></div></div><div class="col-md-6"><div class="alert alert-primary"><h6>Tempistiche:</h6><ul><li>Immediato (0-3m): Gestione crediti</li><li>Breve (3-6m): Ottimizzazione cash flow</li><li>Medio (6-12m): Rafforzamento struttura</li></ul></div></div></div>
+                           </div>
+                       </div>
+                   </div>
+
+             </div> <!-- Fine Accordion Principale -->
+
+
+            <!-- Sezione Azioni Prioritarie CDA (Updated for ECO LIFE SRL) -->
+             <section id="actions-summary" class="report-section">
+                  <h4 class="section-title small"><i class="fas fa-tasks me-2"></i>AZIONI PRIORITARIE</h4>
+                  <div class="card actions-card">
+                      <div class="card-body">
+                          <ol class="action-list list-unstyled">
+                              <li>
+                                  <div class="d-flex justify-content-between align-items-start">
+                                      <div>
+                                          <span class="icon-circle icon-circle-sm bg-icon-danger me-2"><i class="fas fa-sync-alt"></i></span>
+                                          <strong>Ottimizzazione gestione crediti commerciali</strong>
+                                          <p class="small text-muted mb-0">Implementare sistema strutturato di credit management con policy di affidamento e monitoraggio per ridurre DSO da 200 a 90-120 giorni, liberando €300-350K di liquidità.</p>
+                                      </div>
+                                      <span class="priority-badge status-badge bg-danger">Alta Priorità</span>
+                                  </div>
+                              </li>
+                               <li>
+                                  <div class="d-flex justify-content-between align-items-start">
+                                       <div>
+                                           <span class="icon-circle icon-circle-sm bg-icon-danger me-2"><i class="fas fa-water"></i></span>
+                                           <strong>Miglioramento cash flow operativo</strong>
+                                          <p class="small text-muted mb-0">Ottimizzare il ciclo operativo e migliorare l'efficienza dei processi per incrementare il Cash Flow Operativo/Ricavi dal 3,54% all'8-10%, generando €50-70K di liquidità aggiuntiva.</p>
+                                       </div>
+                                      <span class="priority-badge status-badge bg-danger">Alta Priorità</span>
+                                  </div>
+                              </li>
+                               <li>
+                                  <div class="d-flex justify-content-between align-items-start">
+                                       <div>
+                                           <span class="icon-circle icon-circle-sm bg-icon-warning me-2"><i class="fas fa-users"></i></span>
+                                           <strong>Rafforzamento struttura organizzativa</strong>
+                                          <p class="small text-muted mb-0">Internalizzare competenze chiave con assunzioni strategiche per ridurre la dipendenza da collaboratori esterni e migliorare il controllo operativo.</p>
+                                       </div>
+                                      <span class="priority-badge status-badge bg-warning text-dark">Media Priorità</span>
+                                  </div>
+                              </li>
+                               <li>
+                                  <div class="d-flex justify-content-between align-items-start">
+                                       <div>
+                                            <span class="icon-circle icon-circle-sm bg-icon-info me-2"><i class="fas fa-chart-line"></i></span>
+                                            <strong>Diversificazione portafoglio clienti</strong>
+                                           <p class="small text-muted mb-0">Sviluppare piano commerciale per acquisizione nuovi clienti e implementare modelli di business basati su servizi ricorrenti per stabilizzare i ricavi.</p>
+                                       </div>
+                                      <span class="priority-badge status-badge bg-info text-dark">Bassa Priorità</span>
+                                  </div>
+                              </li>
+                          </ol>
+                      </div>
+                  </div>
+             </section>
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 -->
+        <footer class="footer no-print">
+             <div class="container-fluid px-4"> <div class="row"> <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> SCAN360 © <span id="currentYearFooterReport"></span> </div> <div class="col-md-6 text-center text-md-end"> Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> <img src="assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2" style="height: 20px; vertical-align: middle;">
+ </div> </div> </div>
+        </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="js/monitor_cda.js"></script>
+    <!-- ### Chatnode JAVASCRIPT ### -->
+    <scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+    <script src="./js/bundle.js"></script>
+</body>
+</html>

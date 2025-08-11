@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circolante e Flussi di Cassa - ECO LIFE SRL</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+                <div class="position-sticky">
+                    <div class="sidebar-header">
+                        <img src="../img/logo.png" alt="Logo" class="img-fluid">
+                        <h3>ECO LIFE SRL</h3>
+                        <p>Analisi Finanziaria</p>
+                    </div>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">
+                                <i class="fas fa-home"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="economica.html">
+                                <i class="fas fa-chart-line"></i> Analisi Economica
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patrimoniale.html">
+                                <i class="fas fa-balance-scale"></i> Analisi Patrimoniale
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="circolante.html">
+                                <i class="fas fa-sync"></i> Circolante e Flussi
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bancabilita.html">
+                                <i class="fas fa-university"></i> Bancabilità
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="rischi.html">
+                                <i class="fas fa-exclamation-triangle"></i> Analisi Rischi
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="ottimizzazione.html">
+                                <i class="fas fa-sliders-h"></i> Ottimizzazione
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Circolante e Flussi di Cassa</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <div class="btn-group me-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                                <i class="fas fa-print"></i> Stampa
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Circolante Section -->
+                <section class="mb-5">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h2 class="card-title h5 mb-0">Analisi del Capitale Circolante</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="alert alert-info">
+                                        <h3 class="h5">Sintesi Ciclo Capitale Circolante</h3>
+                                        <p>Al 12/2024, ECO LIFE SRL presenta:</p>
+                                        <ul>
+                                            <li><strong>Capitale Circolante Caratteristico:</strong> -€53.438</li>
+                                            <li><strong>Ciclo del Circolante:</strong> -62 giorni (DSO 200 + DIO 0 - DPO 262)</li>
+                                            <li><strong>Trend triennale:</strong> Miglioramento significativo nel 2024, con una riduzione dell'assorbimento di circolante</li>
+                                        </ul>
+                                        <p>Il ciclo del circolante negativo di 62 giorni indica che l'azienda beneficia di un finanziamento netto derivante dalla gestione operativa, poiché il tempo concesso dai fornitori per il pagamento supera significativamente il tempo necessario per incassare dai clienti e convertire le scorte in vendite.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <canvas id="circolanteChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h3 class="h5">Analisi Giorni (Magazzino, Crediti Clienti, Debiti Fornitori)</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Componente</th>
+                                                    <th>2022</th>
+                                                    <th>2023</th>
+                                                    <th>2024</th>
+                                                    <th>Variazione 2023-2024</th>
+                                                    <th>Benchmark settoriale</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Giorni Crediti Clienti (DSO)</td>
+                                                    <td>89</td>
+                                                    <td>4</td>
+                                                    <td>200</td>
+                                                    <td>+196 giorni (+4900%)</td>
+                                                    <td>60-75 giorni</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni Magazzino (DIO)</td>
+                                                    <td>0</td>
+                                                    <td>0</td>
+                                                    <td>0</td>
+                                                    <td>0 giorni (0%)</td>
+                                                    <td>0-10 giorni</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni Debiti Fornitori (DPO)</td>
+                                                    <td>250</td>
+                                                    <td>60</td>
+                                                    <td>262</td>
+                                                    <td>+202 giorni (+337%)</td>
+                                                    <td>75-90 giorni</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Ciclo del Circolante</td>
+                                                    <td>-161</td>
+                                                    <td>-56</td>
+                                                    <td>-62</td>
+                                                    <td>-6 giorni (-10,71%)</td>
+                                                    <td>15-45 giorni</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h3 class="h5">Test di Congruità dei Crediti Commerciali (DSO)</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Voce</th>
+                                                    <th>Valore</th>
+                                                    <th>Note / Formula</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Fatturato annuo a credito</td>
+                                                    <td>€1.150.734</td>
+                                                    <td>Ricavi del periodo</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Crediti verso clienti</td>
+                                                    <td>€637.109</td>
+                                                    <td>Risultanti dal bilancio</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Ricavi giornalieri</td>
+                                                    <td>€3.196</td>
+                                                    <td>Fatturato annuo / 360</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni di incasso (DSO)</td>
+                                                    <td>200 giorni</td>
+                                                    <td>(Crediti verso clienti) / (Ricavi giornalieri)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>DSO standard di settore</td>
+                                                    <td>65 giorni</td>
+                                                    <td>Stima del settore consulenza informatica</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni in eccesso</td>
+                                                    <td>135 giorni</td>
+                                                    <td>DSO effettivo - DSO normale</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Valore giorni in eccesso</td>
+                                                    <td>€431.460</td>
+                                                    <td>(Giorni in eccesso) × (Ricavi giornalieri)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="h5">Test di Congruità dei Debiti verso Fornitori (DPO)</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Voce</th>
+                                                    <th>Valore</th>
+                                                    <th>Note / Formula</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Acquisti annui</td>
+                                                    <td>€950.021</td>
+                                                    <td>Voce "Acquisti" più servizi dal conto economico</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Debiti verso fornitori</td>
+                                                    <td>€690.547</td>
+                                                    <td>Debiti commerciali risultanti in bilancio</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Acquisti giornalieri</td>
+                                                    <td>€2.639</td>
+                                                    <td>Acquisti annui / 360</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni fornitori (DPO)</td>
+                                                    <td>262 giorni</td>
+                                                    <td>(Debiti vs fornitori) / (Acquisti giornalieri)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>DPO standard di settore</td>
+                                                    <td>85 giorni</td>
+                                                    <td>Dilazione media stimata per il settore</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Giorni in eccesso</td>
+                                                    <td>177 giorni</td>
+                                                    <td>DPO effettivo - DPO normale</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Valore giorni in eccesso</td>
+                                                    <td>€467.103</td>
+                                                    <td>(Giorni in eccesso) × (Acquisti giornalieri)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h3 class="h5">Strategie di miglioramento del Circolante con impatto finanziario atteso</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Area</th>
+                                                    <th>Situazione attuale</th>
+                                                    <th>Azione suggerita</th>
+                                                    <th>Impatto atteso</th>
+                                                    <th>Valore stimato</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Gestione crediti</strong></td>
+                                                    <td>DSO = 200 giorni (+196 giorni rispetto al 2023)</td>
+                                                    <td>Implementazione sistema strutturato di credit management e sollecito</td>
+                                                    <td>Riduzione DSO a 90 giorni (-110 giorni)</td>
+                                                    <td>Liberazione liquidità per €351.560</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Dilazioni di pagamento</strong></td>
+                                                    <td>DPO = 262 giorni (eccessivi)</td>
+                                                    <td>Normalizzazione progressiva dei pagamenti verso fornitori strategici</td>
+                                                    <td>Riduzione DPO a 120 giorni (-142 giorni)</td>
+                                                    <td>Assorbimento liquidità per €374.738</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Contrattualistica</strong></td>
+                                                    <td>Termini standard non ottimizzati</td>
+                                                    <td>Rinegoziazione delle condizioni contrattuali con clienti e fornitori</td>
+                                                    <td>Allineamento a standard di settore</td>
+                                                    <td>Miglioramento reputazionale e relazionale</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Capitale Circolante</strong></td>
+                                                    <td>Ciclo = -62 giorni</td>
+                                                    <td>Riequilibrio complessivo</td>
+                                                    <td>Ottimizzazione a -30 giorni</td>
+                                                    <td>Assorbimento liquidità netto per €23.178</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Flussi Section -->
+                <section class="mb-5">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h2 class="card-title h5 mb-0">Analisi dei Flussi di Cassa</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h3 class="h5">Analisi Flussi di Cassa (da EBITDA a Free Cash Flow)</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Componente</th>
+                                                    <th>2024</th>
+                                                    <th>% sui Ricavi</th>
+                                                    <th>Considerazioni</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>EBITDA</td>
+                                                    <td>€183.717</td>
+                                                    <td>15,97%</td>
+                                                    <td>Eccellente marginalità operativa</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(-) Imposte</td>
+                                                    <td>(€44.000)</td>
+                                                    <td>-3,82%</td>
+                                                    <td>Carico fiscale in linea con l'operatività</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(+/-) Variazione Capitale Circolante</td>
+                                                    <td>(€24.345)</td>
+                                                    <td>-2,12%</td>
+                                                    <td>Assorbimento di cassa dal circolante</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(=) Cash Flow Operativo</td>
+                                                    <td>€40.742</td>
+                                                    <td>3,54%</td>
+                                                    <td>Conversione dell'EBITDA in flussi operativi insufficiente</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(-) Investimenti</td>
+                                                    <td>(€14.291)</td>
+                                                    <td>-1,24%</td>
+                                                    <td>Investimenti limitati</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(=) Free Cash Flow</td>
+                                                    <td>€26.451</td>
+                                                    <td>2,30%</td>
+                                                    <td>FCF positivo ma ridotto</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(+/-) Operazioni finanziarie</td>
+                                                    <td>€0</td>
+                                                    <td>0,00%</td>
+                                                    <td>Nessuna operazione finanziaria significativa</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>(=) Variazione Netta di Cassa</td>
+                                                    <td>€26.451</td>
+                                                    <td>2,30%</td>
+                                                    <td>Incremento della liquidità nel periodo</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <canvas id="cashFlowChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h3 class="h5">Trend triennale dei Flussi di Cassa</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Componente</th>
+                                                    <th>2022</th>
+                                                    <th>2023</th>
+                                                    <th>2024</th>
+                                                    <th>CAGR 2022-2024</th>
+                                                    <th>Trend</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Cash Flow Capitale Circolante</td>
+                                                    <td>€446.938</td>
+                                                    <td>(€142.882)</td>
+                                                    <td>(€24.345)</td>
+                                                    <td>-</td>
+                                                    <td>↓ ↑</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cash Flow Operativo</td>
+                                                    <td>€36.709</td>
+                                                    <td>€61.171</td>
+                                                    <td>€40.742</td>
+                                                    <td>+5,4%</td>
+                                                    <td>↑ ↓</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cash Flow Investimenti</td>
+                                                    <td>(€3.450)</td>
+                                                    <td>(€1.639)</td>
+                                                    <td>(€14.291)</td>
+                                                    <td>+103,7%</td>
+                                                    <td>↓ ↑↑</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Variazione Debiti Finanziari</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>-</td>
+                                                    <td>→</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Variazione Patrimonio Netto</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>-</td>
+                                                    <td>→</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Variazione Netta di Cassa</td>
+                                                    <td>€33.259</td>
+                                                    <td>€59.532</td>
+                                                    <td>€26.451</td>
+                                                    <td>-10,8%</td>
+                                                    <td>↑ ↓</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h3 class="h5">Proiezioni Cash Flow</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Componente</th>
+                                                    <th>2025</th>
+                                                    <th>2026</th>
+                                                    <th>2027</th>
+                                                    <th>2028</th>
+                                                    <th>CAGR 2025-2028</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Cash Flow Operativo</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>+0,0%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cash Flow Investimenti</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>-</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Cash Flow Finanziamento</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>€0</td>
+                                                    <td>-</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Variazione Netta Cassa</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>€118.693</td>
+                                                    <td>+0,0%</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Liquidità finale</td>
+                                                    <td>€240.205</td>
+                                                    <td>€358.898</td>
+                                                    <td>€477.591</td>
+                                                    <td>€596.284</td>
+                                                    <td>+35,4%</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <canvas id="cashFlowProjectionChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-md-12">
+                                    <h3 class="h5">Suggerimenti operativi per il miglioramento dei Flussi</h3>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-bordered">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>Area</th>
+                                                    <th>Situazione attuale</th>
+                                                    <th>Azione suggerita</th>
+                                                    <th>Impatto atteso</th>
+                                                    <th>Valore stimato</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Gestione crediti</strong></td>
+                                                    <td>Cash Flow Operativo/Ricavi = 3,54%</td>
+                                                    <td>Ottimizzazione ciclo incassi</td>
+                                                    <td>Incremento CFO/Ricavi al 10%</td>
+                                                    <td>+€74.331 annui</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Pianificazione fiscale</strong></td>
+                                                    <td>Imposte 3,82% dei ricavi</td>
+                                                    <td>Valutazione agevolazioni fiscali (es. crediti R&D)</td>
+                                                    <td>Riduzione carico fiscale del 15%</td>
+                                                    <td>+€6.600 annui</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Piano investimenti</strong></td>
+                                                    <td>Nessun investimento pianificato</td>
+                                                    <td>Sviluppo piano investimenti strategici utilizzando la liquidità in eccesso</td>
+                                                    <td>ROI medio 15%</td>
+                                                    <td>+€18.227 annui dal 2026</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Gestione tesoreria</strong></td>
+                                                    <td>Cash management base</td>
+                                                    <td>Implementazione sistema di cash pooling</td>
+                                                    <td>Ottimizzazione liquidità del 8%</td>
+                                                    <td>+€9.721 annui</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Governance finanziaria</strong></td>
+                                                    <td>Controllo base</td>
+                                                    <td>Implementazione dashboard KPI finanziari</td>
+                                                    <td>Miglioramento decision-making</td>
+                                                    <td>Impatto qualitativo</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="footer mt-auto py-3 bg-light">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <span class="text-muted">© 2025 Kitzanos Financial Advisory. Tutti i diritti riservati.</span>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <span class="text-muted">Analisi Finanziaria ECO LIFE SRL - Aggiornata al 08/08/2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Logout button functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Sei sicuro di voler effettuare il logout?')) {
+                window.location.href = '../login.html';
+            }
+        });
+
+        // Circolante Chart
+        const circolanteCtx = document.getElementById('circolanteChart').getContext('2d');
+        const circolanteChart = new Chart(circolanteCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: [
+                    {
+                        label: 'DSO (giorni)',
+                        data: [89, 4, 200],
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'DPO (giorni)',
+                        data: [250, 60, 262],
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Ciclo Circolante (giorni)',
+                        data: [-161, -56, -62],
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1,
+                        type: 'line'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Evoluzione Ciclo del Circolante'
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+
+        // Cash Flow Chart
+        const cashFlowCtx = document.getElementById('cashFlowChart').getContext('2d');
+        const cashFlowChart = new Chart(cashFlowCtx, {
+            type: 'waterfall',
+            data: {
+                labels: ['EBITDA', 'Imposte', 'Var. Circolante', 'Cash Flow Operativo', 'Investimenti', 'Free Cash Flow'],
+                datasets: [{
+                    label: 'Flussi di Cassa 2024 (€)',
+                    data: [183717, -44000, -24345, 40742, -14291, 26451],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(255, 159, 64, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(153, 102, 255, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Composizione Flussi di Cassa 2024'
+                    },
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Euro (€)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Cash Flow Projection Chart
+        const cashFlowProjectionCtx = document.getElementById('cashFlowProjectionChart').getContext('2d');
+        const cashFlowProjectionChart = new Chart(cashFlowProjectionCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025', '2026', '2027', '2028'],
+                datasets: [
+                    {
+                        label: 'Cash Flow Operativo',
+                        data: [40742, 118693, 118693, 118693, 118693],
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1,
+                        fill: false
+                    },
+                    {
+                        label: 'Liquidità Finale',
+                        data: [121512, 240205, 358898, 477591, 596284],
+                        backgroundColor: 'rgba(153, 102, 255, 0.5)',
+                        borderColor: 'rgba(153, 102, 255, 1)',
+                        borderWidth: 1,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Proiezione Flussi di Cassa 2024-2028'
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Euro (€)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>

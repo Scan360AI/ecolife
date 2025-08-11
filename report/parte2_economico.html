@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Economica e Benchmark - ECO LIFE SRL | SCAN V9</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+     <style>
+        .table-success-light { background-color: #d1e7dd !important; }
+        .table-warning-light { background-color: #fff3cd !important; }
+        .table-danger-light { background-color: #f8d7da !important; }
+     </style>
+</head>
+<body>
+
+ <!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>ECO LIFE SRL</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante_flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Analisi Economica e Benchmark</h5>
+                <p class="mb-0">ECO LIFE SRL | <span class="report-date">08 Agosto 2025</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span> <!-- Badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> ECO LIFE SRL </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">ECO LIFE SRL</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Analisi Economica e Benchmark | <span class="report-date">08 Agosto 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO SPECIFICO PARTE 2 - V9 - Updated for ECO LIFE -->
+            <!-- ================================================================ -->
+
+             <h2 class="section-title" id="economic-analysis"><i class="fas fa-balance-scale me-2"></i>SEZIONE 2.1: ANALISI ECONOMICA</h2>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.1 Conto Economico Riclassificato</h5></div>
+                <div class="card-body">
+                    <p>Il conto economico riclassificato evidenzia la struttura dei costi e dei ricavi di ECO LIFE SRL nel periodo 2022-2024, consentendo di valutare la redditività operativa e netta nel settore della consulenza informatica.</p>
+
+                     <h6 class="mt-4 text-center small">Grafico 2.1: Andamento Ricavi ed EBITDA 2022-2024 (€000 e %)</h6>
+                     <div class="chart-container mb-4" style="height: 350px;">
+                         <canvas id="economicTrendChart"></canvas>
+                     </div>
+
+                    <h6 class="mt-4">Tabella 2.1: Conto Economico Riclassificato 2022-2024 (valori in €)</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                             <thead class="table-light">
+                                 <tr><th>Voce</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th class="text-end">Var. % 23-24</th></tr>
+                             </thead>
+                             <tbody>
+                                 <tr><td>Ricavi</td><td class="text-end">879.411</td><td class="text-end">100,0%</td><td class="text-end">841.337</td><td class="text-end">100,0%</td><td class="text-end">1.150.734</td><td class="text-end">100,0%</td><td class="text-success">+36,77%</td></tr>
+                                 <tr><td>Acquisti e consumi</td><td class="text-end">(201.572)</td><td class="text-end">-22,9%</td><td class="text-end">(286.447)</td><td class="text-end">-34,0%</td><td class="text-end">(39.844)</td><td class="text-end">-3,5%</td><td class="text-success">-86,09%</td></tr>
+                                 <tr><td>Valore Aggiunto su Consumi</td><td class="text-end">677.839</td><td class="text-end">77,1%</td><td class="text-end">554.890</td><td class="text-end">66,0%</td><td class="text-end">1.110.890</td><td class="text-end">96,5%</td><td class="text-success">+100,20%</td></tr>
+                                 <tr><td>Costi variabili di produzione</td><td class="text-end">(654.401)</td><td class="text-end">-74,4%</td><td class="text-end">(935.032)</td><td class="text-end">-111,1%</td><td class="text-end">(910.177)</td><td class="text-end">-79,1%</td><td class="text-success">-2,66%</td></tr>
+                                 <tr><td>Margine di Contribuzione</td><td class="text-end">23.438</td><td class="text-end">2,7%</td><td class="text-end">(380.142)</td><td class="text-end">-45,2%</td><td class="text-end">200.713</td><td class="text-end">17,4%</td><td class="text-success">+152,80%</td></tr>
+                                 <tr><td>Costi fissi</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">(4.739)</td><td class="text-end">-0,6%</td><td class="text-end">(16.996)</td><td class="text-end">-1,5%</td><td class="text-danger">+258,64%</td></tr>
+                                 <tr class="table-success fw-bold"><td>EBITDA</td><td class="text-end">23.438</td><td class="text-end">2,7%</td><td class="text-end">(384.881)</td><td class="text-end">-45,7%</td><td class="text-end">183.717</td><td class="text-end">16,0%</td><td class="text-success">+147,73%</td></tr>
+                                 <tr><td>Ammortamenti e svalutazioni</td><td class="text-end">(259)</td><td class="text-end">-0,0%</td><td class="text-end">(681)</td><td class="text-end">-0,1%</td><td class="text-end">(2.632)</td><td class="text-end">-0,2%</td><td class="text-danger">+286,49%</td></tr>
+                                 <tr><td>EBIT (Reddito Operativo)</td><td class="text-end">23.179</td><td class="text-end">2,6%</td><td class="text-end">(385.562)</td><td class="text-end">-45,8%</td><td class="text-end">181.085</td><td class="text-end">15,7%</td><td class="text-success">+146,97%</td></tr>
+                                 <tr><td>Saldo oneri/ricavi diversi</td><td class="text-end">661</td><td class="text-end">0,1%</td><td class="text-end">436.904</td><td class="text-end">51,9%</td><td class="text-end">(18.742)</td><td class="text-end">-1,6%</td><td class="text-danger">-104,29%</td></tr>
+                                 <tr><td>Margine Ante Gestione Fin.</td><td class="text-end">23.840</td><td class="text-end">2,7%</td><td class="text-end">51.342</td><td class="text-end">6,1%</td><td class="text-end">162.343</td><td class="text-end">14,1%</td><td class="text-success">+216,20%</td></tr>
+                                 <tr><td>Gestione finanziaria</td><td class="text-end">(2.953)</td><td class="text-end">-0,3%</td><td class="text-end">(365)</td><td class="text-end">-0,0%</td><td class="text-end">(3.132)</td><td class="text-end">-0,3%</td><td class="text-danger">+758,08%</td></tr>
+                                 <tr><td>EBT (Utile ante imposte)</td><td class="text-end">20.887</td><td class="text-end">2,4%</td><td class="text-end">50.977</td><td class="text-end">6,1%</td><td class="text-end">159.211</td><td class="text-end">13,8%</td><td class="text-success">+212,32%</td></tr>
+                                 <tr><td>Imposte</td><td class="text-end">(5.827)</td><td class="text-end">-0,7%</td><td class="text-end">(14.215)</td><td class="text-end">-1,7%</td><td class="text-end">(44.000)</td><td class="text-end">-3,8%</td><td class="text-danger">+209,53%</td></tr>
+                                 <tr class="table-success fw-bold"><td>Utile Netto</td><td class="text-end">15.060</td><td class="text-end">1,7%</td><td class="text-end">36.762</td><td class="text-end">4,4%</td><td class="text-end">115.211</td><td class="text-end">10,0%</td><td class="text-success">+213,40%</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+
+                    <h6 class="mt-4">Analisi della composizione dei costi</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                             <thead class="table-light">
+                                 <tr><th>Categoria di costo</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th class="text-end">Var.% 23-24</th></tr>
+                             </thead>
+                             <tbody>
+                                 <tr><td>Acquisti e consumi</td><td class="text-end">201.572</td><td class="text-end">22,9%</td><td class="text-end">286.447</td><td class="text-end">34,0%</td><td class="text-end">39.844</td><td class="text-end">3,5%</td><td class="text-success">-86,09%</td></tr>
+                                 <tr><td>Costi variabili di produzione</td><td class="text-end">654.401</td><td class="text-end">74,4%</td><td class="text-end">935.032</td><td class="text-end">111,1%</td><td class="text-end">910.177</td><td class="text-end">79,1%</td><td class="text-success">-2,66%</td></tr>
+                                 <tr><td>Costo del personale</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">4.739</td><td class="text-end">0,6%</td><td class="text-end">16.996</td><td class="text-end">1,5%</td><td class="text-danger">+258,64%</td></tr>
+                                 <tr><td>Altri costi fissi</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0,00%</td></tr>
+                                 <tr><td>Ammortamenti</td><td class="text-end">259</td><td class="text-end">0,0%</td><td class="text-end">681</td><td class="text-end">0,1%</td><td class="text-end">2.632</td><td class="text-end">0,2%</td><td class="text-danger">+286,49%</td></tr>
+                                 <tr><td>Oneri diversi</td><td class="text-end">889</td><td class="text-end">0,1%</td><td class="text-end">26.991</td><td class="text-end">3,2%</td><td class="text-end">18.749</td><td class="text-end">1,6%</td><td class="text-success">-30,54%</td></tr>
+                                 <tr><td>Oneri finanziari</td><td class="text-end">2.953</td><td class="text-end">0,3%</td><td class="text-end">365</td><td class="text-end">0,0%</td><td class="text-end">3.132</td><td class="text-end">0,3%</td><td class="text-danger">+758,08%</td></tr>
+                                 <tr><td>Imposte</td><td class="text-end">5.827</td><td class="text-end">0,7%</td><td class="text-end">14.215</td><td class="text-end">1,7%</td><td class="text-end">44.000</td><td class="text-end">3,8%</td><td class="text-danger">+209,53%</td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+
+                    <h6 class="mt-4">Analisi del Conto Economico (ECO LIFE SRL):</h6>
+                    <ol class="small">
+                        <li><strong>Ricavi:</strong> Significativo incremento del 36,77% nel 2024 rispetto al 2023, invertendo il trend negativo dell'anno precedente (-4,33%), evidenziando un'ottima capacità commerciale.</li>
+                        <li><strong>Valore Aggiunto (96,5%):</strong> Eccezionale miglioramento (+100,20%), con progressiva crescita dal 77,1% del 2022, indicando un'ottima gestione dei costi diretti e un possibile shift verso servizi a maggior valore aggiunto.</li>
+                        <li><strong>Margine di Contribuzione (17,4%):</strong> Straordinario recupero rispetto al valore fortemente negativo del 2023 (-45,2%), con un miglioramento del 152,80%, segnale di un'efficace ristrutturazione del business model.</li>
+                        <li><strong>EBITDA (16,0%):</strong> Eccellente ripresa dopo il valore negativo del 2023 (-45,7%), con un incremento del 147,73%, evidenziando un'ottima efficienza operativa.</li>
+                        <li><strong>Costi variabili (79,1%):</strong> Rappresentano la componente principale dei costi, tipico delle società di consulenza con modello operativo basato su collaborazioni esterne.</li>
+                        <li><strong>Costo del personale (1,5%):</strong> Estremamente contenuto rispetto ai benchmark di settore (40-50%), confermando un modello di business basato prevalentemente su risorse esterne.</li>
+                        <li><strong>Utile Netto (10,0%):</strong> Eccellente performance con un incremento del 213,40% rispetto all'esercizio precedente, evidenziando un'ottima capacità di conversione dei ricavi in profitto.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.2 Analisi della Marginalità</h5></div>
+                 <div class="card-body">
+                    <p>L'analisi della marginalità valuta la capacità di generare valore aggiunto nel settore della consulenza informatica.</p>
+                    <div class="row">
+                        <div class="col-lg-7 mb-3 mb-lg-0">
+                            <h6 class="text-center small">Grafico 2.2: Evoluzione delle Principali Marginalità (%)</h6>
+                             <div class="chart-container" style="height: 350px;">
+                                 <canvas id="marginalityChart"></canvas>
+                             </div>
+                        </div>
+                         <div class="col-lg-5">
+                             <h6>Tabella 2.2: Evoluzione Indici di Marginalità (ECO LIFE SRL)</h6>
+                             <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover">
+                                     <thead><tr><th>Indicatore</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Trend</th></tr></thead>
+                                     <tbody>
+                                         <tr><td>Valore Aggiunto/Ricavi</td><td class="text-end">77,1%</td><td class="text-end">66,0%</td><td class="text-end">96,5%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>MdC/Ricavi</td><td class="text-end">2,7%</td><td class="text-end">-45,2%</td><td class="text-end">17,4%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>EBITDA/Ricavi</td><td class="text-end">2,7%</td><td class="text-end">-45,7%</td><td class="text-end">16,0%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>ROS (EBIT/Ricavi)</td><td class="text-end">2,6%</td><td class="text-end">-45,8%</td><td class="text-end">15,7%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr><td>Utile Netto/Ricavi</td><td class="text-end">1,7%</td><td class="text-end">4,4%</td><td class="text-end">10,0%</td><td class="text-success"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr class="table-secondary"><td>Break-Even Point (€)</td><td class="text-end">9.518</td><td class="text-end">N/A</td><td class="text-end">112.532</td><td class="text-warning"><i class="fas fa-arrow-up"></i></td></tr>
+                                         <tr class="table-secondary"><td>Margine Sicurezza</td><td class="text-end">98,89%</td><td class="text-end">N/A</td><td class="text-end">90,22%</td><td class="text-success"><i class="fas fa-check"></i></td></tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                             <h6 class="mt-3">Break-Even e Leva Operativa (2024 - ECO LIFE SRL)</h6>
+                             <div class="alert-box alert-success small mt-2 p-2">
+                                 <ul class="list-unstyled mb-0">
+                                     <li><i class="fas fa-bullseye me-1"></i> BEP: €112.532 | Margine Sicurezza: 90,22% (Eccellente)</li>
+                                     <li><i class="fas fa-calculator me-1"></i> Moltiplicatore CF: 5,73</li>
+                                     <li><i class="fas fa-arrows-alt-v me-1"></i> Variazione ricavi per EBIT=0: -90,22% | Variazione CF per EBIT=0: +1.065,46%</li>
+                                 </ul>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.1.3 Struttura e Dettaglio Principali Costi</h5></div>
+                 <div class="card-body">
+                     <p>Analisi delle principali voci di costo e loro incidenza nel settore della consulenza informatica.</p>
+                     <h6 class="mt-4">Tabella 2.3: Struttura dei Costi 2022-2024 (ECO LIFE SRL)</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Categoria di Costo</th><th class="text-end">2022</th><th class="text-end">% Ricavi</th><th class="text-end">2023</th><th class="text-end">% Ricavi</th><th class="text-end">2024</th><th class="text-end">% Ricavi</th><th>Var%</th><th>Valutazione</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Acquisti e consumi</td><td class="text-end">201.572</td><td class="text-end">22,9%</td><td class="text-end">286.447</td><td class="text-end">34,0%</td><td class="text-end">39.844</td><td class="text-end">3,5%</td><td class="text-success">-86,1%</td><td><span class="status-badge bg-success">Miglioramento</span></td></tr>
+                                <tr><td>Costi variabili produzione</td><td class="text-end">654.401</td><td class="text-end">74,4%</td><td class="text-end">935.032</td><td class="text-end">111,1%</td><td class="text-end">910.177</td><td class="text-end">79,1%</td><td class="text-success">-2,7%</td><td><span class="status-badge bg-warning">Elevato</span></td></tr>
+                                <tr><td>Costo del personale</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">4.739</td><td class="text-end">0,6%</td><td class="text-end">16.996</td><td class="text-end">1,5%</td><td class="text-danger">+258,6%</td><td><span class="status-badge bg-warning">Molto basso</span></td></tr>
+                                <tr><td>Ammortamenti</td><td class="text-end">259</td><td class="text-end">0,0%</td><td class="text-end">681</td><td class="text-end">0,1%</td><td class="text-end">2.632</td><td class="text-end">0,2%</td><td class="text-danger">+286,5%</td><td><span class="status-badge bg-success">Contenuto</span></td></tr>
+                                <tr><td>Oneri diversi</td><td class="text-end">889</td><td class="text-end">0,1%</td><td class="text-end">26.991</td><td class="text-end">3,2%</td><td class="text-end">18.749</td><td class="text-end">1,6%</td><td class="text-success">-30,5%</td><td><span class="status-badge bg-success">Miglioramento</span></td></tr>
+                                <tr><td>Oneri finanziari</td><td class="text-end">2.953</td><td class="text-end">0,3%</td><td class="text-end">365</td><td class="text-end">0,0%</td><td class="text-end">3.132</td><td class="text-end">0,3%</td><td class="text-danger">+758,1%</td><td><span class="status-badge bg-warning">Da verificare</span></td></tr>
+                            </tbody>
+                         </table>
+                     </div>
+                     <h6 class="mt-4">Analisi del Costo del Personale</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Dettaglio</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th class="text-end">Var.% 23-24</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Numero dipendenti</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">2</td><td class="text-end">n.d.</td></tr>
+                                <tr><td>Costo totale personale (€)</td><td class="text-end">0</td><td class="text-end">4.739</td><td class="text-end">16.996</td><td class="text-danger">+258,6%</td></tr>
+                                <tr><td>Costo medio per dipendente (€)</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">8.498</td><td class="text-end">n.d.</td></tr>
+                                <tr><td>Incidenza su ricavi (%)</td><td class="text-end">0,0%</td><td class="text-end">0,6%</td><td class="text-end">1,5%</td><td class="text-danger">+0,9 p.p.</td></tr>
+                                <tr><td>Ricavi per dipendente (€)</td><td class="text-end">n.d.</td><td class="text-end">n.d.</td><td class="text-end">575.367</td><td class="text-end">n.d.</td></tr>
+                            </tbody>
+                         </table>
+                     </div>
+                     <h6 class="mt-4">Approfondimento (ECO LIFE SRL):</h6>
+                     <ul class="small">
+                          <li><strong>Costi variabili (79,1%):</strong> Rappresentano la componente dominante della struttura dei costi, tipico delle società di consulenza che operano con un modello di business basato su collaborazioni esterne e subappalti.</li>
+                          <li><strong>Costo del personale (1,5%):</strong> Estremamente contenuto rispetto ai benchmark di settore (40-50%), con soli 2 dipendenti e un costo medio annuo di €8.498, significativamente inferiore agli standard di mercato.</li>
+                          <li><strong>Ricavi per dipendente (€575.367):</strong> Valore eccezionalmente elevato, che conferma il modello operativo basato prevalentemente su risorse esterne.</li>
+                          <li><strong>Acquisti e consumi (3,5%):</strong> Significativa riduzione rispetto al 2023 (-86,1%), indicativa di un cambiamento nel modello di business o nella struttura dei costi.</li>
+                          <li><strong>Oneri finanziari (0,3%):</strong> Pur con un incremento significativo (+758,1%), l'incidenza rimane contenuta. Da verificare la natura di questi oneri considerando l'assenza di debiti finanziari.</li>
+                     </ul>
+                 </div>
+            </div>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.4 Indici di Redditività</h5></div>
+                 <div class="card-body">
+                     <p>Analisi della capacità di generare ritorni adeguati nel settore della consulenza informatica.</p>
+                      <div class="row">
+                         <div class="col-lg-7 mb-3 mb-lg-0">
+                             <h6>Tabella 2.4: Indici di Redditività 2022-2024 (ECO LIFE SRL)</h6>
+                              <div class="table-responsive">
+                                 <table class="table table-sm table-striped table-hover">
+                                     <thead class="table-light"><tr><th>Indice</th><th>Formula</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th>Soglia</th><th>Valutazione</th></tr></thead>
+                                     <tbody>
+                                         <tr><td>ROE</td><td>Utile/PN</td><td class="text-end">20,63%</td><td class="text-end">33,49%</td><td class="text-end">51,21%</td><td>> 15%</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                         <tr><td>ROI</td><td>EBIT/CIN</td><td class="text-end">61,86%</td><td class="text-end">-2.623,05%</td><td class="text-end">175,03%</td><td>> 10%</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                         <tr><td>ROS</td><td>EBIT/Ricavi</td><td class="text-end">2,6%</td><td class="text-end">-45,8%</td><td class="text-end">15,7%</td><td>> 6%</td><td><span class="status-badge bg-success">Ottimo</span></td></tr>
+                                         <tr><td>EBITDA Margin</td><td>EBITDA/Ricavi</td><td class="text-end">2,7%</td><td class="text-end">-45,7%</td><td class="text-end">16,0%</td><td>> 8%</td><td><span class="status-badge bg-success">Ottimo</span></td></tr>
+                                         <tr><td>Redditività Netta</td><td>Utile/Ricavi</td><td class="text-end">1,7%</td><td class="text-end">4,4%</td><td class="text-end">10,0%</td><td>> 3%</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                         <tr><td>Turnover</td><td>Ricavi/CIN</td><td class="text-end">23,47</td><td class="text-end">57,24</td><td class="text-end">11,12</td><td>> 2</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                         <tr><td>Cash Flow / Ricavi</td><td>CF Op./Ricavi</td><td class="text-end">4,17%</td><td class="text-end">7,27%</td><td class="text-end">3,54%</td><td>> 5%</td><td><span class="status-badge bg-warning">Insufficiente</span></td></tr>
+                                     </tbody>
+                                 </table>
+                             </div>
+                         </div>
+                          <div class="col-lg-5">
+                              <h6 class="text-center small">Grafico 2.3: Andamento Redditività (%)</h6>
+                              <div class="chart-container" style="height: 280px;"> <canvas id="profitabilityIndicesChart"></canvas> </div>
+                         </div>
+                     </div>
+                      <h6 class="mt-4">Analisi (ECO LIFE SRL):</h6>
+                      <ul class="small">
+                        <li><strong>ROE (51,21%):</strong> Eccellente redditività del capitale proprio, significativamente superiore alla soglia del 15% e in costante crescita nel triennio, evidenziando un'ottima capacità di generare valore per gli azionisti.</li>
+                        <li><strong>ROI (175,03%):</strong> Valore straordinariamente elevato, indicativo di un'eccezionale efficienza nell'utilizzo del capitale investito, tipico delle società "asset-light" con limitati investimenti in immobilizzazioni.</li>
+                        <li><strong>ROS (15,7%):</strong> Ottima redditività delle vendite, superiore alla soglia del 6% e al benchmark settoriale (8-12%), confermando un'elevata capacità di generare margini operativi.</li>
+                        <li><strong>Turnover (11,12):</strong> Eccellente rotazione del capitale, significativamente superiore alla soglia ottimale (2), indicativo di un modello di business efficiente con limitato capitale immobilizzato.</li>
+                        <li><strong>Cash Flow / Ricavi (3,54%):</strong> Unico elemento di criticità, inferiore alla soglia del 5%, evidenziando una limitata capacità di conversione dell'EBITDA in flussi di cassa operativi.</li>
+                      </ul>
+                 </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.1.5 Effetto Leva Finanziaria</h5></div>
+                 <div class="card-body">
+                     <p>Valutazione dell'impatto dell'indebitamento sulla redditività del capitale proprio nel contesto della consulenza informatica.</p>
+                      <div class="row">
+                          <div class="col-lg-7 mb-3 mb-lg-0">
+                              <h6>Tabella 2.5: Analisi Effetto Leva 2022-2024 (ECO LIFE SRL)</h6>
+                              <div class="table-responsive">
+                                 <table class="table table-sm table-striped table-hover">
+                                      <thead><tr><th>Parametro</th><th>Formula</th><th class="text-end">2022</th><th class="text-end">2023</th><th class="text-end">2024</th><th class="text-end">Variazione 23-24</th></tr></thead>
+                                      <tbody>
+                                          <tr><td>ROI</td><td>EBIT/CIN</td><td class="text-end">61,86%</td><td class="text-end">-2.623,05%</td><td class="text-end">175,03%</td><td class="text-end">+2.798,08 p.p.</td></tr>
+                                          <tr><td>Costo medio del debito (i)</td><td>Oneri Fin./Debiti Fin.</td><td class="text-end">N/A</td><td class="text-end">N/A</td><td class="text-end">N/A</td><td class="text-end">N/A</td></tr>
+                                          <tr><td>Spread (ROI - i)</td><td>ROI - i</td><td class="text-end">N/A</td><td class="text-end">N/A</td><td class="text-end">N/A</td><td class="text-end">N/A</td></tr>
+                                          <tr><td>Rapporto D/E (Debt/Equity)</td><td>Debiti Fin./PN</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td class="text-end">0,00</td></tr>
+                                          <tr class="table-secondary"><td>Effetto leva (ROI - i) × D/E</td><td>(ROI - i) × D/E</td><td class="text-end">0,00%</td><td class="text-end">0,00%</td><td class="text-end">0,00%</td><td class="text-end">0,00 p.p.</td></tr>
+                                          <tr><td>ROE teorico (ROI + effetto leva)</td><td>ROI + Effetto Leva</td><td class="text-end">61,86%</td><td class="text-end">-2.623,05%</td><td class="text-end">175,03%</td><td class="text-end">+2.798,08 p.p.</td></tr>
+                                          <tr class="fw-bold"><td>ROE effettivo</td><td>Utile Netto/PN</td><td class="text-end">20,63%</td><td class="text-end">33,49%</td><td class="text-end">51,21%</td><td class="text-end">+17,72 p.p.</td></tr>
+                                          <tr><td>Differenza (ROE effettivo - ROE teorico)</td><td>ROE - ROE teorico</td><td class="text-end">-41,23%</td><td class="text-end">+2.656,54%</td><td class="text-end">-123,82%</td><td class="text-end">-2.780,36 p.p.</td></tr>
+                                      </tbody>
+                                 </table>
+                              </div>
+                          </div>
+                          <div class="col-lg-5">
+                               <h6 class="text-center small">Grafico 2.4: Evoluzione della Struttura Finanziaria</h6>
+                               <div class="chart-container" style="height: 250px;"> <canvas id="leverageChart"></canvas> </div>
+                                <h6 class="mt-4">Analisi Leva (ECO LIFE SRL):</h6>
+                               <ul class="small list-unstyled">
+                                <li><i class="fas fa-check-circle text-success me-1"></i> Assenza totale di debiti finanziari (D/E = 0), con conseguente annullamento dell'effetto leva finanziaria.</li>
+                                <li><i class="fas fa-info-circle text-primary me-1"></i> ROI eccezionalmente elevato (175,03%), indicativo di un'ottima efficienza operativa.</li>
+                                <li><i class="fas fa-exclamation-circle text-warning me-1"></i> Significativa differenza tra ROE effettivo (51,21%) e ROE teorico (175,03%), dovuta principalmente all'impatto fiscale e alla presenza di componenti straordinarie.</li>
+                                <li><i class="fas fa-arrow-up text-success me-1"></i> Trend positivo del ROE effettivo nel triennio (da 20,63% a 51,21%), evidenziando un miglioramento costante della redditività per gli azionisti.</li>
+                                <li><i class="fas fa-lightbulb text-warning me-1"></i> Potenziale opportunità di introdurre un moderato livello di indebitamento per sfruttare l'effetto leva positivo, considerando l'elevato ROI.</li>
+                               </ul>
+                          </div>
+                      </div>
+                 </div>
+            </div>
+
+             <h2 class="section-title mt-5" id="benchmark"><i class="fas fa-chart-bar me-2"></i>SEZIONE 2.2: BENCHMARK E POSIZIONAMENTO COMPETITIVO</h2>
+
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">2.2.1 Posizionamento Competitivo</h5></div>
+                 <div class="card-body">
+                     <p>Valutazione della performance rispetto al settore "Attività di consulenza informatica" (ATECO 62.02.10).</p>
+                     <div class="row">
+                         <div class="col-lg-7 mb-3 mb-lg-0">
+                              <h6 class="text-center small">Grafico 2.5: Posizionamento Competitivo (Base 100 = Media Settore)</h6>
+                             <div class="chart-container" style="height: 350px;"> <canvas id="benchmarkRadarChart"></canvas>          
+                                 <script>
+                                     document.addEventListener('DOMContentLoaded', function() {
+                                         const ctxBenchmarkRadar = document.getElementById('benchmarkRadarChart');
+
+                                         if (ctxBenchmarkRadar) {
+                                             try {
+                                                  const benchmarkRadarData = {
+                                                     labels: ["Crescita Ricavi", "EBITDA Margin", "ROI", "Turnover", "Costo Personale (inv)", "PFN/EBITDA (inv)", "D/E (inv)"],
+                                                     datasets: [
+                                                         {
+                                                             label: "ECO LIFE SRL",
+                                                             data: [367, 160, 875, 371, 0, 200, 200],
+                                                             backgroundColor: "rgba(25, 25, 112, 0.3)",
+                                                             borderColor: "rgba(25, 25, 112, 1)",
+                                                             borderWidth: 2, pointBackgroundColor: "rgba(25, 25, 112, 1)", pointBorderColor: "#fff",
+                                                             pointHoverBackgroundColor: "#fff", pointHoverBorderColor: "rgba(25, 25, 112, 1)"
+                                                         },
+                                                         {
+                                                             label: "Media Settore",
+                                                             data: [100, 100, 100, 100, 100, 100, 100],
+                                                             backgroundColor: "rgba(217, 140, 0, 0.3)",
+                                                             borderColor: "rgba(217, 140, 0, 1)",
+                                                             borderWidth: 2, pointBackgroundColor: "rgba(217, 140, 0, 1)", pointBorderColor: "#fff",
+                                                             pointHoverBackgroundColor: "#fff", pointHoverBorderColor: "rgba(217, 140, 0, 1)"
+                                                         }
+                                                     ]
+                                                 };
+
+                                                 const benchmarkRadarOptions = {
+                                                     responsive: true,
+                                                     maintainAspectRatio: false,
+                                                       scales: {
+                                                          r: {
+                                                              angleLines: { color: '#e0e0e0' }, grid: { color: '#e0e0e0' },
+                                                              pointLabels: { font: { size: 10 } },
+                                                              ticks: {
+                                                                  backdropColor: 'rgba(255, 255, 255, 0.75)', font: { size: 9 },
+                                                                  maxTicksLimit: 5,
+                                                              },
+                                                              suggestedMin: 0,
+                                                          }
+                                                       },
+                                                       plugins: {
+                                                            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 15, font: { size: 11 } } },
+                                                            title: { display: false },
+                                                            tooltip: {
+                                                                backgroundColor: 'rgba(0, 0, 0, 0.8)', titleFont: { weight: 'bold', size: 13 },
+                                                                bodyFont: { size: 12 }, padding: 10, cornerRadius: 4, displayColors: true, boxPadding: 4,
+                                                                callbacks: {
+                                                                    label: function(context) {
+                                                                        let label = context.dataset.label || '';
+                                                                        if (label) label += ': ';
+                                                                        if (context.parsed.r !== null) { label += context.parsed.r.toFixed(1); }
+                                                                        else { label += 'N/D'; }
+                                                                        return label;
+                                                                    }
+                                                                }
+                                                            }
+                                                       },
+                                                       animation: { duration: 400 }
+                                                 };
+
+                                                 const existingChart = Chart.getChart(ctxBenchmarkRadar);
+                                                 if (existingChart instanceof Chart) {
+                                                     existingChart.destroy();
+                                                 }
+
+                                                 new Chart(ctxBenchmarkRadar, {
+                                                     type: 'radar',
+                                                     data: benchmarkRadarData,
+                                                     options: benchmarkRadarOptions
+                                                 });
+                                                 console.log("Grafico benchmarkRadarChart inizializzato direttamente in HTML.");
+
+                                             } catch (error) {
+                                                 console.error("Errore inizializzazione grafico benchmarkRadarChart in HTML:", error);
+                                                  const ctx = ctxBenchmarkRadar.getContext('2d');
+                                                   if (ctx) {
+                                                       ctx.clearRect(0, 0, ctxBenchmarkRadar.width, ctxBenchmarkRadar.height);
+                                                       ctx.font = '14px Titillium Web, sans-serif';
+                                                       ctx.fillStyle = '#dc3545';
+                                                       ctx.textAlign = 'center';
+                                                       ctx.fillText('Errore durante il caricamento del grafico.', ctxBenchmarkRadar.width / 2, ctxBenchmarkRadar.height / 2);
+                                                   }
+                                             }
+                                         } else {
+                                              console.warn("Canvas 'benchmarkRadarChart' non trovato.");
+                                         }
+                                     });
+                                 </script>
+                                 </div>
+                         </div>
+                         <div class="col-lg-5">
+                              <h6>Tabella 2.6: Posizionamento Competitivo 2024 (ECO LIFE SRL)</h6>
+                              <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover">
+                                    <thead><tr><th>Indicatore</th><th>ECO LIFE</th><th>Media Sett.</th><th>Gap</th><th>Valutazione</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Crescita ricavi</td><td>+36,77%</td><td>+10,0%</td><td class="text-success">+26,77 p.p.</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>EBITDA Margin</td><td>16,0%</td><td>10,0%</td><td class="text-success">+6,0 p.p.</td><td><span class="status-badge bg-success">Superiore</span></td></tr>
+                                        <tr><td>ROI</td><td>175,03%</td><td>20,0%</td><td class="text-success">+155,03 p.p.</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>ROE</td><td>51,21%</td><td>18,0%</td><td class="text-success">+33,21 p.p.</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>Turnover</td><td>11,12</td><td>3,0</td><td class="text-success">+8,12</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>PFN/EBITDA</td><td>-0,66</td><td>2,0</td><td class="text-success">-2,66</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>Leva D/E</td><td>0,00</td><td>0,5</td><td class="text-success">-0,50</td><td><span class="status-badge bg-success">Ottimale</span></td></tr>
+                                        <tr><td>Giorni Crediti Clienti</td><td>200</td><td>65</td><td class="text-danger">+135</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                        <tr><td>Ciclo Circolante</td><td>-62</td><td>30</td><td class="text-success">-92</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                    </tbody>
+                                </table>
+                              </div>
+                         </div>
+                     </div>
+                      <h6 class="mt-4">Analisi posizionamento (ECO LIFE SRL):</h6>
+                      <p class="small mb-0">ECO LIFE SRL presenta un <strong>posizionamento competitivo eccellente</strong> rispetto al settore della consulenza informatica. L'azienda eccelle in quasi tutti gli indicatori chiave: crescita dei ricavi (+36,77% vs +10,0% del settore), marginalità operativa (EBITDA margin 16,0% vs 10,0%), redditività del capitale (ROI 175,03% vs 20,0%, ROE 51,21% vs 18,0%) e solidità finanziaria (PFN/EBITDA -0,66 vs 2,0, D/E 0,00 vs 0,5). L'unica <strong>criticità significativa</strong> riguarda i tempi di incasso dei crediti commerciali (200 giorni vs 65 giorni del settore), compensata tuttavia da un ciclo del circolante complessivamente negativo (-62 giorni vs 30 giorni), grazie alle elevate dilazioni ottenute dai fornitori.</p>
+                 </div>
+            </div>
+
+             <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.2.2 Gap Analysis vs Best Practice</h5></div>
+                  <div class="card-body">
+                     <p>Identificazione aree di miglioramento rispetto alle best practice del settore consulenza informatica.</p>
+                     <h6 class="mt-4">Tabella 2.7: Gap Analysis 2024 (ECO LIFE SRL)</h6>
+                      <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light"> <tr><th>Area</th><th>Situazione Attuale</th><th>Benchmark</th><th>Gap</th><th>Valutazione</th></tr></thead>
+                             <tbody>
+                                <tr><td>Cash Flow Operativo</td><td>3,54% dei ricavi</td><td>>5% dei ricavi</td><td class="text-danger">-1,46 p.p.</td><td><span class="status-badge bg-warning">Insufficiente</span></td></tr>
+                                <tr><td>Costo del personale</td><td>1,5% dei ricavi</td><td>40-50% dei ricavi</td><td class="text-danger">-38,5 p.p.</td><td><span class="status-badge bg-warning">Anomalo</span></td></tr>
+                                <tr><td>Gestione Crediti Clienti</td><td>DSO: 200 giorni</td><td>60-75 giorni</td><td class="text-danger">+125 giorni</td><td><span class="status-badge bg-danger">Critico</span></td></tr>
+                                <tr><td>Gestione Debiti Fornitori</td><td>DPO: 262 giorni</td><td>75-90 giorni</td><td class="text-warning">+172 giorni</td><td><span class="status-badge bg-warning">Anomalo</span></td></tr>
+                                <tr><td>Oneri finanziari</td><td>€3.132 (0,3% ricavi)</td><td>Assenti con PFN negativa</td><td class="text-warning">Da verificare</td><td><span class="status-badge bg-warning">Anomalo</span></td></tr>
+                                <tr><td>Struttura operativa</td><td>2 dipendenti</td><td>8-10 per volume simile</td><td class="text-warning">-6/8 dipendenti</td><td><span class="status-badge bg-warning">Sottodimensionata</span></td></tr>
+                                <tr><td>Immobilizzazioni</td><td>1,6% del totale attivo</td><td>10-15% del totale attivo</td><td class="text-warning">-8,4 p.p.</td><td><span class="status-badge bg-warning">Sottoinvestimento</span></td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                  </div>
+             </div>
+
+             <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">2.2.3 Azioni di Miglioramento Suggerite</h5></div>
+                  <div class="card-body">
+                      <h6 class="mt-4">Tabella 2.8: Piano di Azione Economico (Sintesi - ECO LIFE SRL)</h6>
+                      <div class="table-responsive">
+                          <table class="table table-sm table-hover action-table">
+                              <thead class="table-light"><tr><th><i class="fas fa-flag me-1"></i> Area</th><th><i class="fas fa-wrench me-1"></i> Azione Suggerita</th><th><i class="fas fa-chart-line me-1"></i> Effetti Previsti</th><th><i class="fas fa-coins me-1"></i> Net Benefit Stimato</th></tr></thead>
+                              <tbody>
+                                  <tr><td>Gestione Crediti</td><td>Implementazione sistema strutturato di credit management e incentivi al pagamento anticipato</td><td>Riduzione DSO da 200 a 90-100 giorni</td><td class="text-success">Liberazione liquidità: €300.000-350.000</td></tr>
+                                  <tr><td>Cash Flow Operativo</td><td>Ottimizzazione ciclo operativo e miglioramento efficienza processi</td><td>Incremento CFO/Ricavi dal 3,54% all'8-10%</td><td class="text-success">Generazione liquidità: €50.000-70.000/anno</td></tr>
+                                  <tr><td>Struttura Organizzativa</td><td>Internalizzazione competenze chiave con assunzioni strategiche</td><td>Maggiore controllo operativo e riduzione rischi</td><td class="text-success">ROI stimato >20% su investimento €80.000-120.000</td></tr>
+                                  <tr><td>Diversificazione Clientela</td><td>Piano commerciale per acquisizione nuovi clienti</td><td>Riduzione rischio di concentrazione</td><td class="text-success">Maggiore stabilità ricavi e riduzione rischio</td></tr>
+                                  <tr><td>Investimenti Strategici</td><td>Sviluppo tecnologie proprietarie e piattaforme digitali</td><td>Creazione barriere all'ingresso e vantaggio competitivo</td><td class="text-success">ROI stimato 35% su investimento €100.000</td></tr>
+                                  <tr><td>Gestione Fornitori</td><td>Normalizzazione progressiva dei termini di pagamento</td><td>Miglioramento relazioni commerciali</td><td class="text-warning">Incremento fabbisogno liquidità: €235.000</td></tr>
+                              </tbody>
+                          </table>
+                      </div>
+                       <p class="small mt-3 text-muted">L'implementazione di queste azioni consentirebbe di ottimizzare la gestione del capitale circolante, migliorare la conversione dell'EBITDA in cash flow operativo e rafforzare la struttura organizzativa, mantenendo l'eccellente redditività e creando basi più solide per la crescita futura. La significativa liquidità disponibile (€121.512) e l'assenza di debiti finanziari offrono ampio spazio di manovra per investimenti strategici.</p>
+                  </div>
+             </div>
+
+            <div class="card summary-card mb-4 report-section">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-check-circle text-primary me-2"></i>Conclusioni Analisi Economica e Benchmark (ECO LIFE SRL)</h5>
+                     <p>ECO LIFE SRL presenta un <strong>profilo economico eccellente</strong>, caratterizzato da una crescita significativa dei ricavi (+36,77%), un'ottima marginalità operativa (EBITDA margin 16,0%, ROS 15,7%) e una straordinaria redditività del capitale (ROI 175,03%, ROE 51,21%). Il modello di business, basato su una struttura estremamente leggera (2 dipendenti) e un ampio ricorso a collaborazioni esterne, consente un'elevata flessibilità operativa e un'eccezionale efficienza nell'utilizzo del capitale.</p>
+                     <p>Le <strong>principali criticità</strong> riguardano: (1) i tempi di incasso dei crediti commerciali estremamente elevati (200 giorni), (2) la limitata conversione dell'EBITDA in cash flow operativo (3,54% dei ricavi), (3) la struttura organizzativa potenzialmente sottodimensionata rispetto al volume d'affari, e (4) il limitato investimento in immobilizzazioni (1,6% del totale attivo).</p>
+                     <p>Le <strong>azioni prioritarie</strong> devono concentrarsi sull'ottimizzazione della gestione dei crediti commerciali, sul miglioramento della conversione dell'EBITDA in cash flow operativo e sul rafforzamento selettivo della struttura organizzativa. La significativa liquidità disponibile (€121.512) e l'assenza di debiti finanziari offrono un'ottima base per investimenti strategici volti a consolidare il vantaggio competitivo e garantire la sostenibilità della crescita nel lungo periodo.</p>
+                </div>
+            </div>
+
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO SPECIFICO PARTE 2 -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 (Nessuna modifica necessaria) -->
+        <footer class="footer no-print"> <div class="container-fluid px-4"> <div class="row align-items-center"> <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> SCAN360 © <span id="currentYearFooterReport"></span> </div> <div class="col-md-6 text-center text-md-end"> Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> <img src="../assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2"> </div> </div> </div> </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/charts_config.js"></script>
+    <script src="../js/report_init.js"></script>
+    <script src="../js/report_charts.js"></script>  <!-- Aggiungere questa riga -->
+<script src="../js/parte2_charts_fix.js"></script>  <!-- Aggiungere questa riga -->
+     <script>
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooterReport').textContent = new Date().getFullYear();
+
+         // Script aggiornamento badge IRP header (Updated for ECO LIFE)
+         document.addEventListener('DOMContentLoaded', function() {
+             const irpScoreValue = 86.56; // Updated IRP Value from PARTE0_irp-report.md
+             const irpHeaderBadge = document.getElementById('irp-header-badge');
+             if(irpHeaderBadge) {
+                 let badgeClass = 'bg-warning text-dark';
+                 if (irpScoreValue >= 71) badgeClass = 'bg-success'; // Basso
+                 else if (irpScoreValue < 51) badgeClass = 'bg-danger'; // Alto
+                 irpHeaderBadge.className = `badge ${badgeClass} me-3`;
+                 irpHeaderBadge.textContent = `IRP: ${irpScoreValue.toFixed(1)}`;
+             }
+
+              // Ensure logout function is defined
+             if (typeof logout !== 'function') {
+                 window.logout = function() {
+                    console.log("Logout action triggered (placeholder)");
+                }
+             }
+             // Ensure print function is defined
+             if (typeof printDocument !== 'function') {
+                window.printDocument = function() {
+                    window.print();
+                }
+             }
+         });
+    </script>
+    <scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilancio Plus - Ottimizzazione - ECO LIFE SRL | SCAN</title>
+    <!-- Librerie Esterne -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Custom -->
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+    <!-- Stili Incorporati -->
+    <link href="./css/bilancio_plus.css" rel="stylesheet">
+    <!-- Chart.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar Semplificata -->
+    <aside class="sidebar no-print">
+         <div class="sidebar-header">
+            <!-- Inserisci qui il logo se desiderato -->
+             <img src="assets/img/logo_scan.png" alt="FREM Logo" style="max-height: 40px;">
+            <h5>ECO LIFE SRL</h5>
+        </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <!-- Link Home -->
+            <li class="nav-item"> <a class="nav-link" href="index.html"> <i class="fas fa-home fa-fw"></i> Torna alla Home </a> </li>
+            <li class="nav-title">Sezioni Bilancio Plus</li>
+            <!-- Ancore alle sezioni della pagina -->
+            <li class="nav-item"> <a class="nav-link" href="#summary"> <i class="fas fa-clipboard-list fa-fw"></i> Sintesi Attuale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#optimization-areas"> <i class="fas fa-search-plus fa-fw"></i> Aree Ottimizzazione </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#optimization-proposals"> <i class="fas fa-cogs fa-fw"></i> Ipotesi Ottimizzazione </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#impact-summary"> <i class="fas fa-chart-pie fa-fw"></i> Impatto Complessivo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="#final-thoughts"> <i class="fas fa-gavel fa-fw"></i> Considerazioni Finali </a> </li>
+            
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Analisi Finanziaria e Proposte di Ottimizzazione (Bilancio Plus)</h5>
+                <p class="mb-0">ECO LIFE SRL | <span class="report-date">Dati al 12/2024</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <!-- Rimosso badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> ECO LIFE SRL </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">ECO LIFE SRL</span></h1>
+            <p class="text-center mb-0">Analisi Finanziaria e Proposte di Ottimizzazione (Bilancio Plus) | <span class="report-date">Dati al 12/2024</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO BILANCIO PLUS - ECO LIFE SRL (con grafici e colori) -->
+            <!-- ================================================================ -->
+
+             <h2 class="section-title" id="optimization-analysis-title"><i class="fas fa-magic me-2"></i>Analisi Finanziaria e Proposte di Ottimizzazione</h2>
+
+            <!-- Sezione 1: Premessa -->
+            <div class="card mb-4 report-section">
+                 <div class="card-header"><h5 class="mb-0">1. Premessa sulla Definitività dei Dati 2024</h5></div>
+                 <div class="card-body small">
+                     <p>L'analisi si basa sui dati del bilancio 2024 di ECO LIFE SRL, operante nel settore "Attività di consulenza informatica" (ATECO 62.02.10). L'azienda, attiva dal 2020, opera come player nel mercato B2B con un modello di business che è variato negli anni. Con 2 dipendenti e un costo del personale di €16.996, presenta una significativa crescita dei ricavi (+36,77%) e un notevole miglioramento della marginalità operativa (EBITDA margin 15,97%). L'azienda è classificata come STAR nel sistema Leanus, evidenziando crescita a ritmi elevati mantenendo un buon equilibrio patrimoniale.</p>
+                 </div>
+            </div>
+
+             <!-- Sezione 2: Sintesi Situazione Attuale -->
+             <div class="card mb-4 report-section" id="summary">
+                 <div class="card-header"><h5 class="mb-0">2. Sintesi della Situazione Attuale</h5></div>
+                 <div class="card-body small">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="card-title-small">2.1 Profilo Economico</h6>
+                            <ul class="list-styled">
+                                <li><strong>Ricavi:</strong> €1.150.734 (<span class="text-success">+36,77%</span> vs 2023)</li>
+                                <li><strong>EBITDA:</strong> €183.717 (15,97% sui Ricavi) (<span class="text-success">+147,73%</span> vs 2023)</li>
+                                <li><strong>EBIT:</strong> €181.085 (15,74% sui Ricavi) (<span class="text-success">+146,97%</span> vs 2023)</li>
+                                <li><strong>Utile netto:</strong> €115.211 (10,01% sui Ricavi) (<span class="text-success">+213,40%</span> vs 2023)</li>
+                            </ul>
+                             <h6 class="card-title-small mt-3">2.2 Profilo Patrimoniale</h6>
+                            <ul class="list-styled">
+                                <li><strong>Patrimonio Netto:</strong> €224.971 (<span class="text-success">+104,97%</span> vs 2023)</li>
+                                <li><strong>PFN:</strong> -€121.512 (<span class="badge bg-success">Liquidità netta</span>)</li>
+                                <li><strong>Liquidità:</strong> €121.512 (<span class="text-success">+27,83%</span> vs 2023)</li>
+                                <li><strong>PFN/EBITDA:</strong> -0,66 (<span class="badge bg-success">Ottimale</span>)</li>
+                                <li><strong>Leva (D/E):</strong> 0,00 (<span class="badge bg-success">Ottima</span>)</li>
+                            </ul>
+                        </div>
+                         <div class="col-md-6">
+                             <h6 class="card-title-small">2.3 Profilo Finanziario</h6>
+                            <ul class="list-styled">
+                                <li><strong>Cash Flow Operativo:</strong> €40.742 (3,54% sui Ricavi) (<span class="badge bg-warning">Insufficiente</span>)</li>
+                                <li><strong>DSO:</strong> 200 giorni (<span class="text-danger">+196gg</span> vs 2023)</li>
+                                <li><strong>DPO:</strong> 262 giorni (<span class="text-success">+202gg</span> vs 2023)</li>
+                                <li><strong>DIO:</strong> 0 giorni (<span class="text-success">0gg</span> vs 2023)</li>
+                                <li><strong>CCC:</strong> -62 giorni (<span class="badge bg-success">Eccellente</span>)</li>
+                            </ul>
+                             <h6 class="card-title-small mt-3">2.4 Indicatori di Rischio e Rating</h6>
+                             <ul class="list-styled">
+                                <li><strong>Leanus Score:</strong> 18,47 ("2 - Buono") (<span class="badge bg-success">Miglioramento</span>)</li>
+                                <li><strong>Z-Score di Altman:</strong> 17,42 (<span class="badge bg-success">Zona di Sicurezza</span>)</li>
+                                <li><strong>Prob. Default (MCC):</strong> 1,02% (<span class="badge bg-success">Fascia "2"</span>)</li>
+                                <li><strong>DSCR:</strong> 38,29 (<span class="badge bg-success">Eccellente</span>)</li>
+                                <li><strong>IRP:</strong> 86,56/100 (<span class="badge bg-success">Rischio BASSO</span>)</li>
+                             </ul>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+             <!-- Sezione 3: Aree di Potenziale Ottimizzazione -->
+             <div class="card mb-4 report-section" id="optimization-areas">
+                 <div class="card-header"><h5 class="mb-0">3. Analisi delle Aree di Potenziale Ottimizzazione</h5></div>
+                 <div class="card-body small">
+                      <div class="row">
+                          <div class="col-md-4">
+                              <h6 class="card-title-small">3.1 Area Economica</h6>
+                               <ul class="list-styled">
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> EBITDA: €183.717 (15,97%)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> Marg. Contr.: €200.713 (17,4%)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> ROI: 175,03% (eccellente)</li>
+                                   <li><i class="fas fa-info-circle text-success me-1"></i> ROE: 51,21% (eccellente)</li>
+                                   <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Oneri finanziari: €3.132 (senza debiti finanziari)</li>
+                               </ul>
+                          </div>
+                           <div class="col-md-4">
+                               <h6 class="card-title-small">3.2 Area Patrimoniale</h6>
+                                <ul class="list-styled">
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Attivo Fisso: €15.808 (1,6%)</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Copertura Immob.: 14,23</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Patrimonio Netto: €224.971</li>
+                                    <li><i class="fas fa-info-circle text-success me-1"></i> Turnover: 11,12 (ottimo)</li>
+                                    <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Immob. Immateriali: €0 (0%)</li>
+                                </ul>
+                           </div>
+                            <div class="col-md-4">
+                                <h6 class="card-title-small">3.3 Area Finanziaria</h6>
+                                 <ul class="list-styled">
+                                     <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> CF Operativo: €40.742 (3,54%)</li>
+                                     <li><i class="fas fa-exclamation-triangle text-danger me-1"></i> DSO: 200 giorni (elevati)</li>
+                                     <li><i class="fas fa-info-circle text-success me-1"></i> Liquidità: €121.512 (10,56%)</li>
+                                     <li><i class="fas fa-info-circle text-success me-1"></i> Ciclo Circolante: -62 giorni</li>
+                                     <li><i class="fas fa-exclamation-triangle text-warning me-1"></i> Crediti commerciali: 64,5% dell'attivo</li>
+                                 </ul>
+                            </div>
+                      </div>
+                 </div>
+            </div>
+
+             <!-- Sezione 4: Ipotesi di Ottimizzazione -->
+             <div class="card mb-4 report-section" id="optimization-proposals">
+                <div class="card-header"><h5 class="mb-0">4. Ipotesi di Ottimizzazione del Bilancio 2024</h5></div>
+                 <div class="card-body">
+                     <h6 class="card-title-small">4.1 Premessa Metodologica</h6>
+                     <p class="small">Le seguenti ipotesi sono formulate nel pieno rispetto della normativa e dei principi contabili vigenti, con l'obiettivo di migliorare la rappresentazione della realtà economica sottostante dell'azienda che opera nel settore della consulenza informatica, mantenendo una rappresentazione veritiera e corretta della situazione aziendale. Gli interventi proposti si configurano come affinamento delle rappresentazioni contabili e delle stime valutative consentite dal quadro normativo, senza alterare i fatti economici già verificatisi.</p>
+
+                     <h6 class="card-title-small mt-4">4.2 Tabella Miglioramenti Proposti</h6>
+                     <div class="table-responsive">
+                         <table class="table table-sm table-striped table-hover">
+                              <thead class="table-light">
+                                  <tr>
+                                      <th>Voce/Indice</th>
+                                      <th>Situazione Attuale (2024)</th>
+                                      <th>Azione Suggerita</th>
+                                      <th>Effetto Previsto</th>
+                                      <th>Impatto Quantitativo</th>
+                                      <th>Principio/Norma</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  <tr>
+                                      <td><strong>Revisione Crediti Commerciali</strong></td>
+                                      <td>€637.109 (DSO: 200 giorni)</td>
+                                      <td>Affinamento svalutazione crediti e attualizzazione crediti a lungo termine</td>
+                                      <td>Rappresentazione più prudenziale</td>
+                                      <td class="text-end"><span class="text-warning">-€40.000/-€60.000</span> (valore crediti)</td>
+                                      <td>OIC 15, par. 33-37 e 59-65</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Capitalizzazione Costi Sviluppo</strong></td>
+                                      <td>Immob. Immateriali: €0</td>
+                                      <td>Capitalizzazione costi di sviluppo con utilità pluriennale</td>
+                                      <td>Miglioramento EBITDA</td>
+                                      <td class="text-end"><span class="text-success">+€80.000/+€100.000</span> (immobilizzazioni)</td>
+                                      <td>Art. 2426, p.5 c.c., OIC 24</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Affinamento Ammortamenti</strong></td>
+                                      <td>Ammortamenti: €2.632 (0,2%)</td>
+                                      <td>Revisione vita utile e aliquote ammortamento</td>
+                                      <td>Rappresentazione più accurata</td>
+                                      <td class="text-end"><span class="text-success">-€500/-€800</span> (ammortamenti)</td>
+                                      <td>OIC 16, par. 70-72</td>
+                                  </tr>
+                                   <tr>
+                                      <td><strong>Ottimizzazione Classificazione Costi</strong></td>
+                                      <td>Costi servizi: €910.177 (79,1%)</td>
+                                      <td>Rianalisi natura costi e corretta classificazione</td>
+                                      <td>Miglioramento margini</td>
+                                      <td class="text-end"><span class="text-success">+€15.000/+€25.000</span> (EBITDA)</td>
+                                      <td>OIC 12, par. 41-55</td>
+                                  </tr>
+                                  <tr>
+                                      <td><strong>Revisione Cut-off</strong></td>
+                                      <td>Ciclo circolante: -62 giorni</td>
+                                      <td>Ottimizzazione competenza economica e temporale</td>
+                                      <td>Miglioramento indicatori</td>
+                                      <td class="text-end"><span class="text-success">+€10.000/+€20.000</span> (performance)</td>
+                                      <td>OIC 11, par. 29-32</td>
+                                  </tr>
+                                   <tr>
+                                      <td><strong>Rafforzamento Fondi Rischi</strong></td>
+                                      <td>Fondi: €903 (0,1%)</td>
+                                      <td>Valutazione più prudenziale dei rischi futuri</td>
+                                      <td>Maggiore solidità</td>
+                                      <td class="text-end"><span class="text-warning">+€8.000/+€12.000</span> (fondi)</td>
+                                      <td>OIC 31, par. 13-27</td>
+                                  </tr>
+                              </tbody>
+                         </table>
+                     </div>
+
+                     <!-- Sezione Grafici Impatto INSERITA QUI -->
+                     <h6 class="card-title-small mt-5">5.0 Visualizzazione Impatto Ottimizzazioni</h6>
+                     <div class="row">
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.1: EBITDA (€) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="ebitdaChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.2: EBITDA Margin (%) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="ebitdaMarginChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                            <h6 class="text-center small">Grafico 5.3: DSO (Giorni) - Prima vs Dopo</h6>
+                            <div class="chart-container"><canvas id="pfnEbitdaChart"></canvas></div>
+                         </div>
+                         <div class="col-lg-6 col-md-6 mb-3">
+                             <h6 class="text-center small">Grafico 5.4: Leanus Score - Prima vs Dopo</h6>
+                             <div class="chart-container"><canvas id="magazzinoChart"></canvas></div>
+                         </div>
+                     </div>
+                     <!-- Fine Sezione Grafici -->
+
+                     <h6 class="card-title-small mt-4">4.3 Motivazioni dei Miglioramenti Proposti (Dettaglio)</h6>
+                      <div class="accordion small" id="motivationsAccordion">
+                          <!-- Revisione Crediti Commerciali -->
+                          <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv1"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv1" aria-expanded="false" aria-controls="collapseMotiv1">4.3.1 Revisione della Valutazione dei Crediti Commerciali</button></h2>
+                              <div id="collapseMotiv1" class="accordion-collapse collapse" aria-labelledby="headingMotiv1" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> I crediti commerciali ammontano a €637.109 (64,5% dell'attivo) con un DSO di 200 giorni, significativamente superiore alla media di settore (65 giorni) e in aumento straordinario rispetto al 2023 (+8.425,5%).<br><strong>Soluzione Proposta:</strong> Analisi aging dettagliata dei crediti commerciali, adeguamento del fondo svalutazione crediti in base all'anzianità e al rischio specifico, attualizzazione dei crediti con scadenza superiore a 12 mesi.<br><strong>Ratio/Logica:</strong> L'OIC 15 richiede che i crediti siano valutati al presumibile valore di realizzo, considerando le perdite per inesigibilità e i rischi di mancato incasso. L'attualizzazione è necessaria per i crediti con scadenza oltre 12 mesi.<br><strong>Benefici Attesi:</strong> Riduzione del valore dei crediti di €40.000-€60.000 con corrispondente incremento del fondo svalutazione, rappresentazione più prudenziale del rischio di credito, miglioramento della qualità dell'attivo.<br><strong>Normativa Riferimento:</strong> OIC 15, paragrafi 33-37 e 59-65</div></div>
+                          </div>
+                          <!-- Capitalizzazione Costi Sviluppo -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv2"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv2" aria-expanded="false" aria-controls="collapseMotiv2">4.3.2 Capitalizzazione di Costi di Sviluppo e Innovazione Tecnologica</button></h2>
+                              <div id="collapseMotiv2" class="accordion-collapse collapse" aria-labelledby="headingMotiv2" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Le immobilizzazioni immateriali sono pari a €0 (0% dell'attivo), mentre i costi per servizi ammontano a €910.177 (79,1% dei ricavi), suggerendo che costi di sviluppo con utilità pluriennale potrebbero essere stati spesati interamente nell'esercizio.<br><strong>Soluzione Proposta:</strong> Identificazione di costi di ricerca applicata e sviluppo con utilità pluriennale, capitalizzazione dei costi sostenuti per lo sviluppo di nuove soluzioni informatiche e servizi di consulenza, ammortamento su un periodo di 3-5 anni.<br><strong>Ratio/Logica:</strong> L'Art. 2426, punto 5, c.c. e l'OIC 24 consentono la capitalizzazione dei costi di sviluppo se relativi a progetti realizzabili, con recuperabilità dei costi dimostrata e utilità futura.<br><strong>Benefici Attesi:</strong> Incremento delle immobilizzazioni immateriali di €80.000-€100.000, miglioramento dell'EBITDA e dell'utile netto, rappresentazione più accurata degli investimenti in innovazione.<br><strong>Normativa Riferimento:</strong> Art. 2426, punto 5, c.c. e OIC 24, paragrafi 36-42</div></div>
+                          </div>
+                           <!-- Affinamento Ammortamenti -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv3"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv3" aria-expanded="false" aria-controls="collapseMotiv3">4.3.3 Affinamento delle Politiche di Ammortamento</button></h2>
+                              <div id="collapseMotiv3" class="accordion-collapse collapse" aria-labelledby="headingMotiv3" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Gli ammortamenti totali ammontano a €2.632 (0,2% dei ricavi), un valore contenuto rispetto alle immobilizzazioni materiali (€15.808).<br><strong>Soluzione Proposta:</strong> Riesame della vita utile residua delle immobilizzazioni materiali considerando l'evoluzione tecnologica e le condizioni operative effettive, revisione delle aliquote di ammortamento per allinearle all'effettivo utilizzo dei beni.<br><strong>Ratio/Logica:</strong> L'OIC 16 consente la modifica delle aliquote di ammortamento in funzione del deterioramento fisico e dell'obsolescenza e prevede che il cambiamento delle stime non costituisce correzione di errore ma una modifica di stima.<br><strong>Benefici Attesi:</strong> Riduzione di €500-€800 degli ammortamenti, rappresentazione più accurata del consumo di capitale fisso, allineamento alle effettive condizioni di utilizzo dei beni.<br><strong>Normativa Riferimento:</strong> OIC 16, par. 70-72</div></div>
+                          </div>
+                          <!-- Ottimizzazione Classificazione Costi -->
+                          <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv4"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv4" aria-expanded="false" aria-controls="collapseMotiv4">4.3.4 Ottimizzazione della Classificazione dei Costi</button></h2>
+                              <div id="collapseMotiv4" class="accordion-collapse collapse" aria-labelledby="headingMotiv4" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> I costi per servizi ammontano a €910.177 (79,1% dei ricavi), una percentuale molto elevata che potrebbe includere costi di diversa natura o capitalizzabili.<br><strong>Soluzione Proposta:</strong> Revisione della classificazione dei costi tra variabili e fissi, identificazione dei costi capitalizzabili o riclassificabili, analisi dettagliata della natura dei costi per una più accurata rappresentazione.<br><strong>Ratio/Logica:</strong> L'OIC 12 fornisce indicazioni per la classificazione delle voci di conto economico, richiedendo che i costi siano classificati per natura in modo da rappresentare correttamente la situazione economica dell'impresa.<br><strong>Benefici Attesi:</strong> Miglioramento della rappresentazione del margine di contribuzione e dell'EBITDA di €15.000-€25.000, maggiore trasparenza nella struttura dei costi, miglioramento degli indicatori di performance.<br><strong>Normativa Riferimento:</strong> OIC 12, par. 41-55</div></div>
+                          </div>
+                          <!-- Revisione Cut-off -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv5"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv5" aria-expanded="false" aria-controls="collapseMotiv5">4.3.5 Revisione del Cut-off di Fine Esercizio</button></h2>
+                              <div id="collapseMotiv5" class="accordion-collapse collapse" aria-labelledby="headingMotiv5" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> Il ciclo del circolante è di -62 giorni, un valore ottimale ma che potrebbe nascondere operazioni a cavallo d'esercizio non correttamente rilevate per competenza.<br><strong>Soluzione Proposta:</strong> Verifica puntuale delle operazioni a cavallo d'esercizio, affinamento della rilevazione di costi e ricavi di competenza, analisi dettagliata delle fatture da emettere e da ricevere.<br><strong>Ratio/Logica:</strong> L'OIC 11 stabilisce il principio della competenza economica, richiedendo che i costi e i ricavi siano rilevati nell'esercizio a cui si riferiscono indipendentemente dalla data di incasso o pagamento.<br><strong>Benefici Attesi:</strong> Miglioramento degli indicatori di performance di €10.000-€20.000, rappresentazione più accurata della competenza economica, ottimizzazione del ciclo del circolante.<br><strong>Normativa Riferimento:</strong> OIC 11, par. 29-32, sulla competenza economica e OIC 15/19 sulla rilevazione di crediti e debiti</div></div>
+                          </div>
+                          <!-- Rafforzamento Fondi Rischi -->
+                           <div class="accordion-item">
+                              <h2 class="accordion-header" id="headingMotiv6"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMotiv6" aria-expanded="false" aria-controls="collapseMotiv6">4.3.6 Rafforzamento dei Fondi Rischi</button></h2>
+                              <div id="collapseMotiv6" class="accordion-collapse collapse" aria-labelledby="headingMotiv6" data-bs-parent="#motivationsAccordion"><div class="accordion-body"><strong>Problematica:</strong> I fondi per rischi e oneri ammontano a soli €903 (0,1% del passivo), un valore potenzialmente insufficiente considerando i rischi operativi tipici del settore della consulenza informatica.<br><strong>Soluzione Proposta:</strong> Analisi dettagliata dei rischi contrattuali e operativi, accantonamento per rischi specifici legati all'attività di consulenza, valutazione più prudenziale dei rischi futuri.<br><strong>Ratio/Logica:</strong> L'OIC 31 definisce le condizioni per la rilevazione dei fondi rischi e oneri in base a obbligazioni attuali, stime attendibili e probabilità di utilizzo risorse. Una valutazione prudenziale dei rischi è essenziale per una rappresentazione veritiera e corretta.<br><strong>Benefici Attesi:</strong> Incremento dei fondi di €8.000-€12.000, maggiore solidità patrimoniale, rappresentazione più prudenziale dei rischi operativi, miglioramento della qualità informativa del bilancio.<br><strong>Normativa Riferimento:</strong> OIC 31, paragrafi 13-27</div></div>
+                          </div>
+                      </div> <!-- Fine Accordion -->
+                 </div>
+            </div>
+
+             <!-- Sezione 6: Impatto Complessivo -->
+              <div class="card mb-4 report-section" id="impact-summary">
+                 <div class="card-header"><h5 class="mb-0">6. Impatto Complessivo delle Ottimizzazioni Proposte</h5></div>
+                 <div class="card-body small">
+                      <div class="row">
+                         <div class="col-md-4">
+                             <h6 class="card-title-small">6.1 Impatto Indici Economici</h6>
+                             <ul class="list-styled">
+                                 <li><strong>EBITDA:</strong> <span class="text-success">€193.717-€208.717</span> (da €183.717)</li>
+                                 <li><strong>EBITDA Margin:</strong> <span class="text-success">16,83%-18,14%</span> (da 15,97%)</li>
+                                 <li><strong>EBIT:</strong> <span class="text-success">€192.085-€206.385</span> (da €181.085)</li>
+                                 <li><strong>Utile Netto:</strong> <span class="text-success">€123.211-€134.211</span> (da €115.211)</li>
+                                 <li><strong>Cash Flow Operativo/Ricavi:</strong> <span class="text-success">4,8%-5,5%</span> (da 3,54%)</li>
+                             </ul>
+                         </div>
+                         <div class="col-md-4">
+                              <h6 class="card-title-small">6.2 Impatto Indici Patrimoniali/Finanziari</h6>
+                              <ul class="list-styled">
+                                 <li><strong>Crediti commerciali:</strong> <span class="text-success">€577.109-€597.109</span> (da €637.109)</li>
+                                 <li><strong>DSO:</strong> <span class="text-success">180-185 giorni</span> (da 200 giorni)</li>
+                                 <li><strong>Immobilizzazioni:</strong> <span class="text-success">€95.808-€115.808</span> (da €15.808)</li>
+                                 <li><strong>Copertura Immob.:</strong> <span class="text-warning">1,94-2,33</span> (da 14,23)</li>
+                                 <li><strong>Ciclo Circolante:</strong> <span class="text-success">-77/-82 giorni</span> (da -62 giorni)</li>
+                             </ul>
+                         </div>
+                          <div class="col-md-4">
+                              <h6 class="card-title-small">6.3 Impatto Rating/Rischio</h6>
+                               <ul class="list-styled">
+                                  <li><strong>Leanus Score:</strong> <span class="text-success">20,50-23,50</span> (da 18,47)</li>
+                                  <li><strong>Categoria:</strong> <span class="text-success">Conferma STAR</span></li>
+                                  <li><strong>Fascia MCC:</strong> <span class="text-success">Conferma "2"</span></li>
+                                  <li><strong>Interest Coverage Ratio:</strong> <span class="text-success">61,33-65,90</span> (da 57,82)</li>
+                                  <li><strong>IRP:</strong> <span class="text-success">88,50-90,50</span> (da 86,56)</li>
+                               </ul>
+                          </div>
+                      </div>
+                 </div>
+            </div>
+
+            <!-- Sezione 7: Conclusioni -->
+            <div class="card mb-4 report-section" id="final-thoughts">
+                 <div class="card-header"><h5 class="mb-0">7. Considerazioni Finali</h5></div>
+                 <div class="card-body small">
+                     <p>L'analisi condotta su ECO LIFE SRL ha evidenziato un profilo aziendale caratterizzato da eccellente redditività operativa (EBITDA 15,97%) e solida struttura patrimoniale-finanziaria, con alcune aree di ottimizzazione principalmente legate alla gestione dei crediti commerciali e alla conversione dell'EBITDA in flussi di cassa operativi.</p>
+                     <p>Gli interventi suggeriti porteranno a un miglioramento complessivo del profilo economico-finanziario: l'EBITDA crescerà a €193.717-€208.717 (+5,4%-13,6%), il margine EBITDA salirà al 16,83%-18,14%, e l'utile netto aumenterà a €123.211-€134.211 (+6,9%-16,5%). Particolarmente significativo sarà l'impatto sulla struttura patrimoniale, con un incremento delle immobilizzazioni a €95.808-€115.808 grazie alla capitalizzazione dei costi di sviluppo, e una riduzione dei crediti commerciali a €577.109-€597.109 attraverso una valutazione più prudenziale.</p>
+                     <p>Si raccomanda di prioritizzare: 1) la capitalizzazione dei costi di sviluppo (impatto potenziale fino a €100.000), 2) la revisione della valutazione dei crediti commerciali (impatto potenziale fino a €60.000), 3) l'ottimizzazione della classificazione dei costi (impatto potenziale fino a €25.000). L'implementazione di questi interventi dovrebbe essere completata prima dell'approvazione del bilancio 2024, con adeguata documentazione tecnica a supporto delle scelte contabili e potenziamento dell'informativa in nota integrativa.</p>
+                     <p>L'eccellente posizione di liquidità e l'assenza di debiti finanziari rappresentano punti di forza significativi che, combinati con gli interventi di ottimizzazione proposti, consentiranno all'azienda di rafforzare ulteriormente il proprio profilo di rischio e migliorare la percezione di solidità da parte degli stakeholder finanziari.</p>
+                 </div>
+            </div>
+
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO BILANCIO PLUS -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+ <!-- Footer Standard (per coerenza, ma nascosto in stampa) -->
+         <footer class="footer no-print">
+              <div class="container-fluid px-4"> <!-- Usa container-fluid per larghezza piena -->
+                  <div class="row">
+                      <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+                           <span id="currentYearFooter"></span>
+                      </div>
+                      <div class="col-md-6 text-center text-md-end">
+                          Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a>
+                          <img src="assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2" style="height: 20px; vertical-align: middle;">
+                      </div>
+                  </div>
+              </div>
+          </footer>
+
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js è già caricato nell'HEAD -->
+
+    <!-- ### START SCRIPT JS EMBEDDED ### -->
+    <script>
+    // Funzione per impostare l'anno corrente
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentYear = new Date().getFullYear();
+        document.getElementById('currentYearSidebar').textContent = currentYear;
+        document.getElementById('currentYearFooter').textContent = `© ${currentYear} SCAN360 - Tutti i diritti riservati`;
+        
+        // Inizializzazione dei grafici
+        initCharts();
+    });
+
+    // Funzione per la stampa
+    function printDocument() {
+        window.print();
+    }
+
+    // Funzione per il logout
+    function logout() {
+        // Implementare la logica di logout
+        alert('Logout effettuato con successo');
+        window.location.href = 'login.html';
+    }
+
+    // Inizializzazione dei grafici
+    function initCharts() {
+        // Configurazione comune per i grafici
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        boxWidth: 12,
+                        font: {
+                            size: 10
+                        }
+                    }
+                }
+            }
+        };
+
+        // Grafico EBITDA
+        const ebitdaCtx = document.getElementById('ebitdaChart').getContext('2d');
+        new Chart(ebitdaCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Attuale', 'Post-Ottimizzazione (min)', 'Post-Ottimizzazione (max)'],
+                datasets: [{
+                    label: 'EBITDA (€)',
+                    data: [183717, 193717, 208717],
+                    backgroundColor: ['rgba(75, 192, 192, 0.5)', 'rgba(54, 162, 235, 0.5)', 'rgba(54, 162, 235, 0.7)'],
+                    borderColor: ['rgba(75, 192, 192, 1)', 'rgba(54, 162, 235, 1)', 'rgba(54, 162, 235, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '€' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafico EBITDA Margin
+        const ebitdaMarginCtx = document.getElementById('ebitdaMarginChart').getContext('2d');
+        new Chart(ebitdaMarginCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Attuale', 'Post-Ottimizzazione (min)', 'Post-Ottimizzazione (max)'],
+                datasets: [{
+                    label: 'EBITDA Margin (%)',
+                    data: [15.97, 16.83, 18.14],
+                    backgroundColor: ['rgba(75, 192, 192, 0.5)', 'rgba(54, 162, 235, 0.5)', 'rgba(54, 162, 235, 0.7)'],
+                    borderColor: ['rgba(75, 192, 192, 1)', 'rgba(54, 162, 235, 1)', 'rgba(54, 162, 235, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafico DSO
+        const dsoCtx = document.getElementById('pfnEbitdaChart').getContext('2d');
+        new Chart(dsoCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Attuale', 'Post-Ottimizzazione (min)', 'Post-Ottimizzazione (max)'],
+                datasets: [{
+                    label: 'DSO (Giorni)',
+                    data: [200, 185, 180],
+                    backgroundColor: ['rgba(255, 99, 132, 0.5)', 'rgba(54, 162, 235, 0.5)', 'rgba(54, 162, 235, 0.7)'],
+                    borderColor: ['rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)', 'rgba(54, 162, 235, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + ' gg';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafico Leanus Score
+        const leanusCtx = document.getElementById('magazzinoChart').getContext('2d');
+        new Chart(leanusCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Attuale', 'Post-Ottimizzazione (min)', 'Post-Ottimizzazione (max)'],
+                datasets: [{
+                    label: 'Leanus Score',
+                    data: [18.47, 20.50, 23.50],
+                    backgroundColor: ['rgba(75, 192, 192, 0.5)', 'rgba(54, 162, 235, 0.5)', 'rgba(54, 162, 235, 0.7)'],
+                    borderColor: ['rgba(75, 192, 192, 1)', 'rgba(54, 162, 235, 1)', 'rgba(54, 162, 235, 1)'],
+                    borderWidth: 1
+                }]
+            },
+            options: commonOptions
+        });
+    }
+    </script>
+    <!-- ### END EMBEDDED JAVASCRIPT ### -->
+    <!-- ### Chatnode JAVASCRIPT ### -->
+<scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+<script src="../js/bundle.js"></script>
+</body>
+</html>

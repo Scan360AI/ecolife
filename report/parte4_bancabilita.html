@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bancabilità e Sostenibilità Debito - ECO LIFE SRL | SCAN V11</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+     <style>
+        /* Stili IRP V6/V7 */
+        .irp-visual-section { background: linear-gradient(135deg, var(--white) 0%, #f0f4f8 100%); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2.5rem; border: 1px solid var(--card-border); }
+        .irp-main-title { color: var(--primary); font-weight: 700; margin-bottom: 1.5rem; border-bottom: 2px solid var(--secondary); padding-bottom: 0.8rem; }
+        .irp-gradient-bar-container { margin-bottom: 0.5rem; }
+        .irp-gradient-bar { height: 20px; border-radius: 10px; overflow: hidden; position: relative; background: linear-gradient(to right, #d62246 0%, #d98c00 35%, #ffc107 55%, #4CAF50 80%, #191970 100%); border: 1px solid #bdc3c7; }
+        .irp-marker { position: absolute; top: -5px; bottom: -5px; width: 6px; background-color: #ffffff; border: 2px solid #343a40; transform: translateX(-50%); box-shadow: 0 0 8px rgba(0,0,0,0.5); z-index: 2; border-radius: 3px; }
+        .irp-marker::after { content: ''; position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 8px solid #343a40; }
+        .irp-scale-labels { font-size: 0.8rem; color: #6c757d; font-weight: 500; padding: 0 5px;}
+        .irp-score-circle { width: 140px; height: 140px; border-radius: 50%; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 0.5rem auto; box-shadow: 0 8px 20px rgba(0,0,0,0.25); background: var(--warning); border: 6px solid rgba(255, 255, 255, 0.5); }
+        .irp-score-circle.risk-low { background: radial-gradient(circle, #6bc571, #4CAF50); }
+        .irp-score-circle.risk-medium { background: radial-gradient(circle, #ffd54f, #FFC107); }
+        .irp-score-circle.risk-high { background: radial-gradient(circle, #f6685e, #F44336); }
+        .irp-score-value { font-size: 3.5rem; font-weight: 700; line-height: 1; text-shadow: 1px 1px 3px rgba(0,0,0,0.4);}
+        .irp-score-max { font-size: 0.9rem; opacity: 0.8; display: block; line-height: 1;}
+        .irp-category-text { font-size: 1.2rem; font-weight: 600; margin-top: 0.5rem; text-align: center; }
+        .irp-category-text .status-badge { font-size: 0.85rem; vertical-align: middle; margin-left: 8px;}
+        .other-ratings { font-size: 0.85rem; } .other-ratings strong { color: var(--dark); } .other-ratings .badge { margin-left: 5px; }
+        .stable-badge { background-color: var(--warning); color: var(--dark); border-radius: 8px; padding: 3px 8px; font-weight: 600; font-size: 0.8rem;} /* Adjusted name and color */
+        /* Stili Matching Card */
+        .matching-card { margin-bottom: 1rem; border-left-width: 4px; }
+        .matching-card-header { font-weight: 600; display: flex; align-items: center;}
+        .matching-card-header i { margin-right: 8px;}
+        .matching-card.adequate { border-left-color: var(--warning); }
+        .matching-card.good { border-left-color: var(--success); }
+        .matching-card.optimal { border-left-color: var(--primary); } /* Optimal changed to Primary color */
+        .matching-card.excellent { border-left-color: var(--success); } /* Added Excellent style */
+         /* Altri stili V9/V11 */
+         :root {
+            --primary: #191970; --secondary: #4a69bd; --success: #4CAF50;
+            --warning: #FFC107; --danger: #F44336; --info: #0dcaf0;
+            --light: #f8f9fa; --dark: #343a40; --white: #ffffff;
+            --text-primary: #212529; --text-secondary: #6c757d;
+            --card-bg: var(--white); --card-border: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        html, body { height: 100%; overflow-x: hidden; font-family: 'Titillium Web', sans-serif; background-color: #f4f8fb; }
+        body { display: flex; }
+        .sidebar { width: 250px; background-color: var(--primary); color: #e0e0e0; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1031; display: flex; flex-direction: column; box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1); transition: width 0.3s ease; overflow-y: auto; }
+        .main-wrapper { margin-left: 250px; width: calc(100% - 250px); display: flex; flex-direction: column; min-height: 100vh; position: relative; padding-top: 70px; }
+        .dashboard-header { background-color: var(--white); padding: 15px 30px; border-bottom: 1px solid var(--card-border); box-shadow: 0 2px 5px rgba(0,0,0,0.05); min-height: 70px; display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 250px; right: 0; z-index: 1030; }
+        .dashboard-container { padding: 30px; flex-grow: 1; width: 100%; }
+        .footer { background-color: var(--primary); color: rgba(255, 255, 255, 0.7); padding: 15px 30px; font-size: 0.85rem; margin-top: auto; flex-shrink: 0; width: 100%; }
+        .footer img { max-height: 20px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; vertical-align: middle;}
+        .sidebar-header { padding: 10px 20px; margin-bottom: 20px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .sidebar-header img { max-height: 40px; } .sidebar-header h5 { color: var(--white); margin-top: 10px; font-size: 1.1rem; font-weight: 600; }
+        .sidebar-nav { list-style: none; padding: 0; } .sidebar-nav .nav-item { margin: 0; }
+        .sidebar-nav .nav-link { color: #e0e0e0; padding: 12px 20px; display: flex; align-items: center; font-size: 0.95rem; font-weight: 500; border-left: 4px solid transparent; transition: all 0.2s ease; }
+        .sidebar-nav .nav-link:hover { background-color: rgba(255, 255, 255, 0.05); color: var(--white); border-left-color: var(--warning); }
+        .sidebar-nav .nav-link.active { background-color: rgba(255, 255, 255, 0.1); color: var(--white); font-weight: 600; border-left-color: var(--white); }
+        .sidebar-nav .nav-link i { margin-right: 15px; width: 20px; text-align: center; font-size: 1rem; }
+        .sidebar-nav .nav-title { padding: 10px 20px; font-size: 0.75rem; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 15px; }
+        .sidebar-footer { margin-top: auto; padding: 15px 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; text-align: left; }
+        .section-title { color: var(--primary); font-weight: 600; margin-top: 2.5rem; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--secondary); font-size: 1.75rem; display: flex; align-items: center; } .section-title i { margin-right: 10px; }
+        .dashboard-card { background-color: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); transition: all 0.3s ease; height: 100%; }
+        .dashboard-card:hover { box-shadow: 0 8px 16px rgba(0,0,0,0.1); transform: translateY(-3px); }
+        .card-title-small { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .table { border: 1px solid var(--card-border); margin-bottom: 1rem; } .table thead th { background-color: var(--light); color: var(--primary); font-weight: 600; border-bottom: 2px solid var(--primary); font-size: 0.9rem; white-space: nowrap; } .table-hover tbody tr:hover { background-color: #eef2f7; } .table td, .table th { vertical-align: middle; padding: 0.6rem 0.75rem; font-size: 0.9rem;} .value-highlight { font-weight: 600; color: var(--primary); } .text-end { text-align: right !important;} .text-success { color: var(--success) !important; } .text-danger { color: var(--danger) !important; } .text-warning { color: var(--warning) !important; } .text-secondary { color: var(--text-secondary) !important; }
+        .alert-box { padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid; } .alert-box h5 { margin-bottom: 10px; font-size: 1.1rem; font-weight: 600;} .alert-box ul { padding-left: 20px; margin-bottom: 0; font-size: 0.9rem;} .alert-box.alert-success { background-color: #d1e7dd; border-color: #a3cfbb; color: #0a3622; } .alert-box.alert-warning { background-color: #fff3cd; border-color: #ffda6a; color: #664d03; } .alert-box.alert-danger { background-color: #f8d7da; border-color: #f1aeb5; color: #58151c; } .alert-box.alert-info { background-color: #cff4fc; border-color: #9eeaf9; color: #055160; }
+        .status-badge { font-size: .75em; font-weight: 700; line-height: 1; padding: .35em .65em; border-radius: .375rem; color: white; display: inline-block; } .status-badge.bg-success { background-color: var(--success) !important; } .status-badge.bg-warning { background-color: var(--warning) !important; color: var(--dark) !important;} .status-badge.bg-danger { background-color: var(--danger) !important; } .status-badge.bg-info { background-color: var(--info) !important; color: var(--dark) !important;}
+        .chart-container { height: 300px; margin-bottom: 20px; background-color: var(--white); padding: 15px; border-radius: 8px; border: 1px solid var(--card-border); box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: relative; }
+        .icon-circle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; color: white; margin-right: 12px; font-size: 0.9rem; flex-shrink: 0; }
+        .bg-icon-success { background-color: var(--success); } .bg-icon-warning { background-color: var(--warning); } .bg-icon-danger { background-color: var(--danger); } .bg-icon-info { background-color: #4f6d7a; } .bg-icon-primary { background-color: var(--primary); } .bg-icon-secondary { background-color: var(--secondary); }
+        @media (max-width: 991.98px) { .sidebar { width: 0; border: none; box-shadow: none;} .main-wrapper { margin-left: 0; width: 100%; padding-top: 56px; } .dashboard-header { left: 0; width: 100%; min-height: 56px; padding: 5px 15px;} .header-title h5 { font-size: 1rem;} .header-title p { font-size: 0.75rem;} .dashboard-container { padding: 15px;} .footer { padding: 10px 15px;} }
+        @media print { body { display: block; } .main-wrapper { margin-left: 0; width: 100%; padding-top: 0; } .no-print { display: none !important; } .report-section { page-break-inside: avoid; } }
+     </style>
+</head>
+<body>
+
+<!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>ECO LIFE SRL</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante-flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Bancabilità e Sostenibilità Debito</h5>
+                <p class="mb-0">ECO LIFE SRL | <span class="report-date">08 Agosto 2025</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span> <!-- Badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> ECO LIFE SRL </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">ECO LIFE SRL</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Bancabilità e Sostenibilità Debito | <span class="report-date">08 Agosto 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO SPECIFICO PARTE 4 - V11 CON IRP e SINTESI FUSE - Updated for ECO LIFE SRL -->
+            <!-- ================================================================ -->
+
+            <h2 class="section-title" id="bankability"><i class="fas fa-university me-2"></i>4. BANCABILITÀ E SOSTENIBILITÀ DEL DEBITO</h2>
+
+            <!-- Sezione IRP Prominente -->
+           <section class="irp-visual-section risk-low report-section" id="irp-summary-section">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center mb-4 mb-md-0">
+                        <h6 class="card-title-small mb-3"><i class="fas fa-shield-alt me-1"></i> Indice Rischio Ponderato</h6>
+                        <div class="irp-score-circle risk-low"> <span class="irp-score-value">86,56</span> <span class="irp-score-max">/ 100</span> </div>
+                        <div class="irp-category-text text-success mt-2"> Rischio Basso <span class="status-badge bg-success">A</span> </div>
+                        <a href="irp_dettaglio.html" class="btn btn-sm btn-outline-primary mt-3 btn-pill">Vedi Dettaglio IRP</a>
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="mb-3 fw-bold" style="color: var(--primary);">Valutazione Generale</h4>
+                        <p class="mb-3">Profilo di rischio <strong>basso con solidità eccellente</strong>. L'azienda presenta un profilo di rischio basso (IRP 86,56 - categoria A) con una struttura finanziaria complessivamente eccellente. L'ottima redditività operativa (EBITDA margin 15,97%) e la resilienza strutturale (Z-Score 17,42) sono ulteriormente rafforzate dall'assenza di debiti finanziari e dalla presenza di significativa liquidità.</p>
+                        <a href="#crisis-framework" class="btn btn-success btn-sm mb-3 btn-pill"> <i class="fas fa-check-circle me-1"></i> Profilo di bancabilità eccellente </a>
+                        <div class="other-ratings border-top pt-3 mt-3">
+                            <h6 class="card-title-small mb-2">Altri Indicatori di Supporto:</h6>
+                            <ul class="list-unstyled mb-0 row gx-3 gy-2">
+                                <li class="col-sm-6 d-flex align-items-center"><span class="icon-circle icon-circle-sm bg-icon-success me-2"><i class="fas fa-chart-bar"></i></span><strong>Leanus Score:</strong> 18,47 <span class="badge bg-success ms-1">Buono</span></li>
+                                <li class="col-sm-6 d-flex align-items-center"><span class="icon-circle icon-circle-sm bg-icon-success me-2"><i class="fas fa-building"></i></span><strong>Business Cat.:</strong> <span class="stable-badge ms-1">STAR</span></li>
+                                <li class="col-sm-6 d-flex align-items-center"><span class="icon-circle icon-circle-sm bg-icon-success me-2"><i class="fas fa-university"></i></span><strong>Rating MCC:</strong> 1,02% <span class="badge bg-success ms-1">Fascia 2</span></li>
+                                <li class="col-sm-6 d-flex align-items-center"><span class="icon-circle icon-circle-sm bg-icon-success me-2"><i class="fas fa-calculator"></i></span><strong>Z-Score:</strong> 17,42 <span class="badge bg-success ms-1">Zona di sicurezza</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sezione 4.1 Valutazione Sintetica della Bancabilità -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.1 Valutazione Sintetica della Bancabilità e Sostenibilità del Debito</h5></div>
+                <div class="card-body">
+                    <p>ECO LIFE SRL presenta, al 31/12/2024, un profilo di bancabilità eccellente, caratterizzato da un equilibrio patrimoniale solido e una struttura finanziaria ottimale. La società, attiva dal 2020 nel settore "Attività di consulenza informatica" (codice ATECO 62.02.10), si configura come una micro impresa con un modello di business nel settore dei servizi.</p>
+                    
+                    <p>L'analisi dei principali indicatori di bancabilità evidenzia:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Indicatore</th>
+                                    <th class="text-end">Valore</th>
+                                    <th>Valutazione</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Leanus® Score</td>
+                                    <td class="text-end">18,47 ("2 - Buono")</td>
+                                    <td>In netto miglioramento rispetto al periodo precedente (7 - Pessimo)</td>
+                                </tr>
+                                <tr>
+                                    <td>Probabilità di Default MCC</td>
+                                    <td class="text-end">1,02%</td>
+                                    <td>Fascia "2" - Rischio molto basso</td>
+                                </tr>
+                                <tr>
+                                    <td>Z-Score di Altman</td>
+                                    <td class="text-end">17,42</td>
+                                    <td>Zona di sicurezza</td>
+                                </tr>
+                                <tr>
+                                    <td>Debiti Finanziari</td>
+                                    <td class="text-end">€0</td>
+                                    <td>Assenti</td>
+                                </tr>
+                                <tr>
+                                    <td>PFN</td>
+                                    <td class="text-end">-€121.512</td>
+                                    <td>Surplus di liquidità</td>
+                                </tr>
+                                <tr>
+                                    <td>DSCR</td>
+                                    <td class="text-end">38,29</td>
+                                    <td>Eccellente</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h6>Punti di forza:</h6>
+                            <ul>
+                                <li>Rating e affidabilità: Leanus Score "2 - Buono" con valore 18,47</li>
+                                <li>Struttura patrimoniale solida: Patrimonio Netto di €224.971 (22,8% del totale passivo)</li>
+                                <li>Indebitamento finanziario assente: Debiti Finanziari pari a €0</li>
+                                <li>Posizione Finanziaria Netta negativa: -€121.512 (surplus di liquidità)</li>
+                                <li>Capacità di servizio del debito eccellente: DSCR stimato di 38,29</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Aree di attenzione:</h6>
+                            <ul>
+                                <li>Cash Flow Operativo/Ricavi: 3,54%, inferiore ai benchmark di settore</li>
+                                <li>Elevati giorni di incasso crediti: DSO 200 giorni</li>
+                                <li>Elevata incidenza dei crediti commerciali: 64,5% del totale attivo</li>
+                                <li>Costo del personale limitato: €16.996, 1,48% dei ricavi</li>
+                                <li>Volatilità storica delle performance: da Leanus Score "Pessimo" nel 2023 a "Buono" nel 2024</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-3">L'azienda presenta quindi un profilo di altissimo interesse per gli istituti di credito, grazie alla capacità di generare margini operativi significativi (EBITDA margin del 15,97%) e flussi di cassa operativi positivi (€40.742, pari al 3,54% dei ricavi), mantenendo al contempo un livello di indebitamento assente e una liquidità considerevole.</p>
+                </div>
+            </div>
+
+            <!-- Sezione Indicatori Sostenibilità Debito -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.2 Indicatori di Sostenibilità del Debito</h5></div>
+                <div class="card-body">
+                    <p>Gli indicatori di sostenibilità del debito mostrano una situazione complessivamente eccellente, caratterizzata da un'assenza totale di indebitamento finanziario e da una significativa disponibilità di liquidità:</p>
+                    <div class="row">
+                        <div class="col-lg-7 mb-3 mb-lg-0">
+                            <h6>Tabella 4.1: Indicatori Sostenibilità Debito</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-striped table-hover">
+                                    <thead class="table-light"><tr><th>Indicatore</th><th class="text-end">Valore</th><th>Valutazione</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>PFN/EBITDA</td><td class="text-end">-0,66</td><td><span class="status-badge bg-success">Ottimo (PFN negativa)</span></td></tr>
+                                        <tr><td>Leva Finanziaria (D/E)</td><td class="text-end">0,00</td><td><span class="status-badge bg-success">Ottima</span></td></tr>
+                                        <tr><td>EBITDA/Oneri Finanziari</td><td class="text-end">57,82</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>DSCR</td><td class="text-end">38,29</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                        <tr><td>Cash Flow Operativo/Ricavi</td><td class="text-end">3,54%</td><td><span class="status-badge bg-warning">Sufficiente</span></td></tr>
+                                        <tr><td>Patrimonio Netto/Totale Passivo</td><td class="text-end">22,8%</td><td><span class="status-badge bg-success">Buono</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <h6 class="text-center small">Grafico 4.1: Indicatori Sostenibilità (Radar)</h6>
+                            <div class="chart-container" style="height: 430px;"> <canvas id="debtSustainabilityChart"></canvas> </div>
+                        </div>
+                    </div>
+                    <h6 class="mt-4">Interpretazione Indicatori Sostenibilità:</h6>
+                    <ul class="small">
+                        <li>Il rapporto <strong>PFN/EBITDA</strong> di -0,66 (PFN negativa di -€121.512) indica che l'azienda non solo non ha debito finanziario netto, ma dispone di un surplus di liquidità pari al 66% dell'EBITDA annuale. Tale valore evidenzia una posizione finanziaria estremamente solida.</li>
+                        <li>La <strong>Leva Finanziaria (D/E)</strong>, pari a 0,00, evidenzia l'assenza totale di indebitamento finanziario, confermando una struttura patrimoniale interamente basata su mezzi propri per quanto riguarda le fonti di finanziamento a titolo di capitale.</li>
+                        <li>La copertura degli <strong>oneri finanziari</strong> è garantita da un EBITDA 57,82 volte superiore agli stessi (€183.717 di EBITDA contro €3.132 di oneri finanziari), dimostrando che i costi finanziari, seppur presenti nonostante l'assenza di debiti finanziari, sono ampiamente sostenibili dai margini operativi.</li>
+                        <li>Il <strong>DSCR</strong> eccezionalmente elevato (38,29) è determinato dalla capacità dell'azienda di generare un cash flow operativo significativo a fronte di oneri finanziari molto contenuti e assenza di quote capitale da rimborsare.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Capacità Indebitamento -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.3 Capacità di Indebitamento Incrementale</h5></div>
+                <div class="card-body">
+                    <p>Secondo la valutazione Leanus, la capacità teorica di indebitamento incrementale sostenibile per ECO LIFE SRL è stimata in <strong>€211.000</strong>.</p>
+                    <div class="row align-items-center">
+                        <div class="col-md-5 mb-3 mb-md-0 text-center">
+                            <div class="alert-box alert-success p-3">
+                                <div class="icon-circle bg-icon-success mx-auto mb-2"><i class="fas fa-check"></i></div>
+                                <h6 class="mb-1">Capacità Incrementale Significativa:</h6>
+                                <p class="fs-3 fw-bold mb-1">+ € 211.000</p>
+                                <p class="small text-muted mb-0">Debito aggiuntivo teorico</p>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <h6>Fattori Chiave:</h6>
+                            <div class="row small">
+                                <div class="col-6"><strong>Punti di forza:</strong>
+                                    <ul class="fa-ul ms-3">
+                                        <li><span class="fa-li text-success"><i class="fas fa-check"></i></span>Assenza di indebitamento attuale</li>
+                                        <li><span class="fa-li text-success"><i class="fas fa-check"></i></span>EBITDA margin del 15,97%</li>
+                                        <li><span class="fa-li text-success"><i class="fas fa-check"></i></span>Patrimonio Netto in crescita (+105%)</li>
+                                        <li><span class="fa-li text-success"><i class="fas fa-check"></i></span>Liquidità disponibile €121.512</li>
+                                    </ul>
+                                </div>
+                                <div class="col-6"><strong>Approcci di calcolo:</strong>
+                                    <ul class="fa-ul ms-3">
+                                        <li><span class="fa-li text-info"><i class="fas fa-info"></i></span>DSCR: €114.901</li>
+                                        <li><span class="fa-li text-info"><i class="fas fa-info"></i></span>PFN/EBITDA: €672.663</li>
+                                        <li><span class="fa-li text-info"><i class="fas fa-info"></i></span>D/E: €224.971</li>
+                                        <li><span class="fa-li text-info"><i class="fas fa-info"></i></span>Fido consigliato BT: €8.000</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="small mt-3">La stima di Leanus (€211.000) sembra incorporare valutazioni qualitative aggiuntive, mantenendosi comunque su livelli conservativi rispetto alle potenzialità teoriche dell'azienda. L'azienda potrebbe quindi incrementare il proprio indebitamento per finanziare nuovi investimenti o strategie di crescita, mantenendo comunque un profilo di rischio contenuto.</p>
+                    <p class="small">Per una valutazione più approfondita, sono stati applicati diversi approcci di calcolo della capacità di indebitamento incrementale, che hanno evidenziato valori compresi tra €114.901 (approccio DSCR) e €672.663 (approccio PFN/EBITDA), confermando la solidità finanziaria dell'azienda e la sua capacità di sostenere un eventuale incremento dell'indebitamento.</p>
+                </div>
+            </div>
+
+            <!-- DSCR -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.4 DSCR (Debt Service Coverage Ratio)</h5></div>
+                <div class="card-body">
+                    <p>Il DSCR (Debt Service Coverage Ratio) rappresenta l'indicatore principe per la valutazione della sostenibilità del debito secondo il framework normativo del CCII (Codice della Crisi d'Impresa e dell'Insolvenza). Esso misura la capacità dell'azienda di generare flussi di cassa sufficienti a coprire il servizio del debito (rimborso capitale e interessi).</p>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Parametro DSCR</th><th class="text-end">Valore</th><th>Valutazione</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>DSCR calcolato</td><td class="text-end">38,29</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                                <tr><td>Soglia bancaria minima</td><td class="text-end">1,2</td><td>Ampiamente superata</td></tr>
+                                <tr><td>Soglia di allerta CCII</td><td class="text-end">1,0</td><td>Ampiamente superata</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert-box alert-success">
+                        <h5>Analisi DSCR:</h5>
+                        <p>Per ECO LIFE SRL, il Leanus DSCR è stimato in 38,29, assumendo un orizzonte teorico di rimborso del debito di 3 anni. Tale valore, seppur teorico data l'assenza di debiti finanziari, è straordinariamente superiore alla soglia minima richiesta dal sistema bancario (1,2) e alla soglia di allerta prevista dal CCII (1,0), confermando l'eccellente capacità potenziale dell'azienda di sostenere impegni finanziari.</p>
+                        <p>La formula utilizzata per il calcolo del DSCR è: DSCR = Cash Flow Operativo / (Quota capitale + Quota interessi)</p>
+                    </div>
+                    <p>Stress test sul DSCR:</p>
+                    <ul>
+                        <li><strong>Riduzione Cash Flow Operativo del 20%:</strong> DSCR = 10,41 (ampiamente sostenibile)</li>
+                        <li><strong>Incremento oneri finanziari di 200 bp:</strong> DSCR = 10,84 (ampiamente sostenibile)</li>
+                        <li><strong>Scenario combinato (entrambi gli effetti):</strong> DSCR = 8,67 (ampiamente sostenibile)</li>
+                        <li><strong>Riduzione Cash Flow Operativo del 75%:</strong> DSCR = 3,25 (ampiamente sostenibile)</li>
+                    </ul>
+                    <p>Anche in scenari di significativo stress (riduzione del 75% del cash flow operativo), l'azienda manterrebbe un DSCR ampiamente superiore a 1,0, confermando la solidità della struttura finanziaria e la capacità di resistere a shock esterni significativi.</p>
+                </div>
+            </div>
+
+            <!-- PFN/EBITDA -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.5 Matching Finanziario</h5></div>
+                <div class="card-body">
+                    <p>Seguendo il framework metodologico del Manuale Kitzanos, è fondamentale valutare il matching finanziario secondo le quattro dimensioni chiave: Cash Flow, Amounts, Duration e Quality.</p>
+                    
+                    <div class="row gy-3">
+                        <div class="col-md-6">
+                            <div class="dashboard-card matching-card excellent h-100">
+                                <h6 class="matching-card-header"><i class="fas fa-coins text-success"></i> Cash Flow Matching</h6>
+                                <p class="small mb-1">L'analisi del Cash Flow Matching valuta l'allineamento tra la capacità di generazione di cassa dell'impresa e gli impegni per il servizio del debito.</p>
+                                <ul class="small list-unstyled">
+                                    <li><strong>Cash Flow Operativo annuo:</strong> €40.742</li>
+                                    <li><strong>Servizio del debito stimato:</strong> €3.132</li>
+                                    <li><strong>DSCR:</strong> 38,29</li>
+                                </ul>
+                                <p class="small">ECO LIFE SRL presenta un eccellente Cash Flow Matching, con una capacità di generazione di cassa operativa che supera di oltre 38 volte gli impegni finanziari. Questo garantisce un amplissimo margine di sicurezza e minimizza il rischio di tensioni finanziarie.</p>
+                                <p class="small fw-bold mb-0">Valutazione: <span class="status-badge bg-success">Eccellente</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dashboard-card matching-card excellent h-100">
+                                <h6 class="matching-card-header"><i class="fas fa-layer-group text-success"></i> Amounts Matching</h6>
+                                <p class="small mb-1">L'analisi dell'Amounts Matching verifica che il debito a lungo termine non superi l'ammontare degli investimenti a lungo termine, per evitare di finanziare perdite operative o capitale circolante con debito strutturale.</p>
+                                <ul class="small list-unstyled">
+                                    <li><strong>Valore immobilizzazioni:</strong> €15.808</li>
+                                    <li><strong>Debito a lungo termine:</strong> €0</li>
+                                    <li><strong>Differenza:</strong> €15.808</li>
+                                </ul>
+                                <p class="small">ECO LIFE SRL presenta un perfetto Amounts Matching, finanziando interamente le proprie immobilizzazioni con capitale proprio. Il rapporto tra Patrimonio Netto e immobilizzazioni (Copertura Immobilizzazioni) è pari a 14,23, indicando che le immobilizzazioni sono finanziate 14 volte dal capitale proprio, una situazione di eccellenza assoluta.</p>
+                                <p class="small fw-bold mb-0">Valutazione: <span class="status-badge bg-success">Ottimale</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dashboard-card matching-card excellent h-100">
+                                <h6 class="matching-card-header"><i class="fas fa-hourglass-half text-success"></i> Duration Matching</h6>
+                                <p class="small mb-1">L'analisi del Duration Matching verifica l'allineamento tra la durata del finanziamento e la vita utile degli asset finanziati.</p>
+                                <ul class="small list-unstyled">
+                                    <li><strong>Immobilizzazioni materiali:</strong> €15.808</li>
+                                    <li><strong>Finanziamento a MLT:</strong> €0</li>
+                                    <li><strong>Patrimonio Netto:</strong> €224.971</li>
+                                </ul>
+                                <p class="small">In assenza di debiti finanziari, il Duration Matching risulta ottimale per definizione, poiché non vi sono scadenze di finanziamenti da allineare alla vita utile degli asset. L'azienda finanzia interamente i propri investimenti con mezzi propri, eliminando alla radice qualsiasi rischio di disallineamento temporale tra durata dei finanziamenti e vita utile degli asset.</p>
+                                <p class="small fw-bold mb-0">Valutazione: <span class="status-badge bg-success">Ottimale</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="dashboard-card matching-card excellent h-100">
+                                <h6 class="matching-card-header"><i class="fas fa-gem text-success"></i> Quality Matching</h6>
+                                <p class="small mb-1">L'analisi del Quality Matching verifica l'appropriatezza della forma tecnica del finanziamento rispetto alla natura dell'attivo finanziato.</p>
+                                <ul class="small list-unstyled">
+                                    <li><strong>Immobilizzazioni materiali:</strong> €15.808 (100% delle immobilizzazioni totali)</li>
+                                    <li><strong>Immobilizzazioni finanziarie:</strong> €0</li>
+                                    <li><strong>Immobilizzazioni immateriali:</strong> €0</li>
+                                </ul>
+                                <p class="small">Questa composizione, interamente finanziata con capitale proprio, rappresenta una situazione ideale dal punto di vista della qualità del matching finanziario. L'assenza di debiti finanziari elimina qualsiasi rischio di inappropriatezza della forma tecnica del finanziamento.</p>
+                                <p class="small fw-bold mb-0">Valutazione: <span class="status-badge bg-success">Ottimale</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisi della Capacità di Indebitamento Sostenibile -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.6 Analisi della Capacità di Indebitamento Sostenibile</h5></div>
+                <div class="card-body">
+                    <p>La capacità di indebitamento sostenibile dipende dalla stabilità e prevedibilità dei flussi di cassa operativi. Considerando un approccio prudente, che limita il debito finanziario a un livello tale che il rapporto PFN/EBITDA non superi 3,0-4,0x, ECO LIFE SRL presenta una significativa capacità di indebitamento incrementale.</p>
+                    
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Scenario</th>
+                                    <th>Formula</th>
+                                    <th class="text-end">Valore (€)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Capacità teorica (PFN/EBITDA = 3,0x)</td>
+                                    <td>3,0 × EBITDA - PFN attuale</td>
+                                    <td class="text-end">672.663</td>
+                                </tr>
+                                <tr>
+                                    <td>Capacità teorica (PFN/EBITDA = 2,5x)</td>
+                                    <td>2,5 × EBITDA - PFN attuale</td>
+                                    <td class="text-end">581.305</td>
+                                </tr>
+                                <tr>
+                                    <td>Capacità teorica conservativa</td>
+                                    <td>1,0 × EBITDA - PFN attuale</td>
+                                    <td class="text-end">305.229</td>
+                                </tr>
+                                <tr>
+                                    <td>Fido consigliato a breve termine (Leanus)</td>
+                                    <td>-</td>
+                                    <td class="text-end">8.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Capacità di indebitamento incrementale (Leanus)</td>
+                                    <td>-</td>
+                                    <td class="text-end">211.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h6>Proiezioni future della capacità di indebitamento</h6>
+                    <p>Basandosi sul Business Plan Inerziale elaborato da Leanus per il periodo 2025-2028, si può stimare l'evoluzione della capacità di indebitamento sostenibile:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Anno</th><th class="text-end">PFN/EBITDA previsto</th><th class="text-end">DSCR previsto</th><th class="text-end">Capacità di indebitamento incrementale (€)</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>2025</td><td class="text-end">-1,31 (cassa netta)</td><td class="text-end">38,29</td><td class="text-end">672.663</td></tr>
+                                <tr><td>2026</td><td class="text-end">-1,95 (cassa netta)</td><td class="text-end">38,29</td><td class="text-end">791.356</td></tr>
+                                <tr><td>2027</td><td class="text-end">-2,60 (cassa netta)</td><td class="text-end">38,29</td><td class="text-end">910.049</td></tr>
+                                <tr><td>2028</td><td class="text-end">-3,25 (cassa netta)</td><td class="text-end">38,29</td><td class="text-end">1.028.742</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="small mt-3">Le proiezioni evidenziano un progressivo miglioramento della posizione finanziaria, con la generazione di una significativa cassa netta e un conseguente incremento della capacità di assunzione di nuovo debito. Questo scenario conferma l'elevata bancabilità di ECO LIFE SRL nel medio periodo.</p>
+                </div>
+            </div>
+
+            <!-- KPI Crisi -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.7 KPI della Crisi d'Impresa (CCII)</h5></div>
+                <div class="card-body">
+                    <p>Secondo quanto riportato nel report Leanus, ECO LIFE SRL risulta in linea con 6 su 6 indicatori della crisi calcolati sullo schema civilistico, confermando l'assenza di segnali di allerta secondo il framework normativo del Codice della Crisi d'Impresa e dell'Insolvenza (CCII).</p>
+                    
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Indicatore</th><th>Formula</th><th class="text-end">Valore</th><th>Valutazione</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Oneri Finanziari/Ricavi</td><td>Tot. Oneri Fin./Ricavi</td><td class="text-end">0,27%</td><td><span class="status-badge bg-success">Ampiamente in linea</span></td></tr>
+                                <tr><td>Patrimonio Netto/Debiti Totali</td><td>PN/(Tot. Debiti + Ratei)</td><td class="text-end">29,54%</td><td><span class="status-badge bg-success">Ampiamente in linea</span></td></tr>
+                                <tr><td>Attività a Breve/Passività a Breve</td><td>Attivo Circolante/Passivo Corrente</td><td class="text-end">127,61%</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                                <tr><td>Cash Flow/Totale Attivo</td><td>(Utile + Amm.ti + Acc.ti)/Tot. Attivo</td><td class="text-end">11,94%</td><td><span class="status-badge bg-success">Ampiamente in linea</span></td></tr>
+                                <tr><td>Indebitamento Prev. e Trib./Totale Attivo</td><td>(Debiti prev. + Debiti trib.)/Tot. Attivo</td><td class="text-end">3,61%</td><td><span class="status-badge bg-success">In linea</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert-box alert-success">
+                        <h5>Risultato complessivo: 6/6 indicatori in linea</h5>
+                        <p>L'analisi conferma l'assenza di criticità rispetto agli indicatori normativi, con valori ampiamente al di sopra delle soglie minime. In particolare, il rapporto tra Patrimonio Netto e Debiti Totali (29,54%) è significativamente superiore alla soglia di allerta (7,6%), evidenziando una solidità patrimoniale eccellente.</p>
+                    </div>
+                    <p>Early Warning e segnali d'allarme:</p>
+                    <ul>
+                        <li>Il tempo medio di incasso dai clienti è elevato (200 giorni), potenzialmente indicativo di una gestione del credito da ottimizzare</li>
+                        <li>Il tempo medio di pagamento ai fornitori è anch'esso elevato (262 giorni), suggerendo potenziali tensioni nella catena di fornitura</li>
+                        <li>Il Cash Flow Operativo/Ricavi (3,54%) è considerato insufficiente secondo i parametri Leanus</li>
+                    </ul>
+                    <p>Questi elementi, pur rappresentando aree di miglioramento, non compromettono la solidità complessiva dell'azienda, considerando la robusta struttura patrimoniale e l'assenza di indebitamento finanziario.</p>
+                </div>
+            </div>
+
+            <!-- Raccomandazioni -->
+            <div class="card mb-4 report-section">
+                <div class="card-header"><h5 class="mb-0">4.8 Raccomandazioni per la Strategia Finanziaria</h5></div>
+                <div class="card-body">
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-striped table-hover">
+                            <thead class="table-light">
+                                <tr><th>Situazione Attuale</th><th>Azione Suggerita</th><th>Effetti Previsti</th><th>Impatto Quantitativo/Costo</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>DSO: 200 giorni</td>
+                                    <td>Implementare politiche attive di credit management e factoring selettivo</td>
+                                    <td>Riduzione ciclo incassi, miglioramento liquidità</td>
+                                    <td>Obiettivo: riduzione DSO a 90-120 giorni<br>Beneficio: +€300.000-400.000 di liquidità</td>
+                                </tr>
+                                <tr>
+                                    <td>DPO: 262 giorni</td>
+                                    <td>Normalizzazione progressiva dei pagamenti verso fornitori strategici</td>
+                                    <td>Miglioramento relazioni con la supply chain e condizioni di acquisto</td>
+                                    <td>Costo: incremento uscite a breve<br>Beneficio: sconti 2-3% su acquisti</td>
+                                </tr>
+                                <tr>
+                                    <td>Debito: €0<br>PFN: -€121.512</td>
+                                    <td>Valutare finanziamenti agevolati per investimenti strategici</td>
+                                    <td>Sfruttare leva finanziaria positiva, benefici fiscali</td>
+                                    <td>Investimento: €150.000-200.000<br>ROI atteso: >15%</td>
+                                </tr>
+                                <tr>
+                                    <td>Capacità di Indebitamento: €211.000</td>
+                                    <td>Predisporre piano investimenti per crescita/diversificazione</td>
+                                    <td>Incremento dimensionale, nuove linee di business</td>
+                                    <td>Investimento: €150.000-200.000<br>Incremento fatturato: 20-30%</td>
+                                </tr>
+                                <tr>
+                                    <td>CFO/Ricavi: 3,54%</td>
+                                    <td>Ottimizzare struttura costi e migliorare conversione EBITDA in cash flow</td>
+                                    <td>Miglioramento generazione cassa</td>
+                                    <td>Obiettivo: CFO/Ricavi > 8%<br>Beneficio: +€50.000-70.000/anno</td>
+                                </tr>
+                                <tr>
+                                    <td>Micro-impresa</td>
+                                    <td>Valutare rafforzamento struttura organizzativa</td>
+                                    <td>Supporto alla crescita, miglioramento processi</td>
+                                    <td>Costo: €50.000-80.000/anno<br>Beneficio: scalabilità business</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h6>Raccomandazioni prioritarie</h6>
+                    
+                    <ol>
+                        <li><strong>Ottimizzazione del ciclo del circolante</strong>: Nonostante il ciclo del circolante complessivo sia negativo (-62 giorni), i tempi di incasso dai clienti sono particolarmente elevati (200 giorni). Implementare politiche di credit management più efficaci consentirebbe di ridurre il capitale immobilizzato in crediti commerciali e migliorare ulteriormente la liquidità disponibile.</li>
+                        <li><strong>Impiego strategico della liquidità</strong>: La significativa liquidità disponibile (€121.512, pari al 10,56% dei ricavi) potrebbe essere parzialmente impiegata per investimenti strategici finalizzati alla crescita dimensionale e/o alla diversificazione del business, mantenendo comunque un adeguato buffer di sicurezza.</li>
+                        <li><strong>Strutturazione dell'assetto organizzativo</strong>: Il costo del personale limitato (€16.996, 1,48% dei ricavi) suggerisce una struttura operativa molto leggera. Valutare un rafforzamento dell'organico potrebbe supportare la crescita futura e garantire una maggiore strutturazione dei processi aziendali.</li>
+                        <li><strong>Miglioramento della conversione EBITDA-Cash Flow</strong>: Incrementare il rapporto tra Cash Flow Operativo e Ricavi (attualmente al 3,54%, considerato insufficiente secondo i parametri Leanus) attraverso un'ottimizzazione della gestione operativa e finanziaria.</li>
+                        <li><strong>Diversificazione del portafoglio clienti</strong>: Data l'elevata incidenza dei crediti commerciali (64,5% del totale attivo), è consigliabile valutare la concentrazione del portafoglio clienti e implementare strategie di diversificazione per mitigare i rischi correlati.</li>
+                    </ol>
+                    
+                    <p class="mt-3"><strong>Conclusione:</strong> ECO LIFE SRL presenta un profilo di bancabilità eccellente, caratterizzato da una solida struttura patrimoniale, una significativa capacità di generazione di margini operativi e un indebitamento finanziario nullo. Questi elementi configurano un'azienda di elevato standing creditizio, con significative potenzialità di sviluppo attraverso l'accesso al credito bancario o altre forme di finanziamento.</p>
+                    <p>La strategia finanziaria dovrebbe orientarsi a valorizzare queste potenzialità, ottimizzando al contempo le aree di miglioramento identificate, in particolare la gestione del capitale circolante e l'efficienza nella conversione dell'EBITDA in cash flow operativo.</p>
+                    <p>L'Indice di Rischio Ponderato (IRP) di 86,56/100, collocando l'azienda nella fascia di rischio "BASSO", conferma il giudizio positivo sulla solidità economico-finanziaria e sul potenziale di sviluppo di ECO LIFE SRL, supportando la raccomandazione di strategie orientate alla crescita sostenibile.</p>
+                </div>
+            </div>
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO SPECIFICO PARTE 4 -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 (Corretto) -->
+        <footer class="footer no-print"> <div class="container-fluid px-4"> <div class="row align-items-center"> <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> SCAN360 © <span id="currentYearFooterReport"></span> </div> <div class="col-md-6 text-center text-md-end"> Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> <img src="../assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2"> </div> </div> </div> </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/charts_config.js"></script>
+    <script src="../js/report_init.js"></script>
+     <script>
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooterReport').textContent = new Date().getFullYear();
+
+         // Script aggiornamento badge IRP header
+         document.addEventListener('DOMContentLoaded', function() {
+             const irpScoreValue = 86.56; // IRP Score value
+             let irpBadgeClass = 'bg-success';
+             let irpCategory = 'A';
+             
+             if (irpScoreValue >= 90) {
+                 irpBadgeClass = 'bg-success';
+                 irpCategory = 'A';
+             } else if (irpScoreValue >= 80) {
+                 irpBadgeClass = 'bg-success';
+                 irpCategory = 'B+';
+             } else if (irpScoreValue >= 75) {
+                 irpBadgeClass = 'bg-success';
+                 irpCategory = 'B';
+             } else if (irpScoreValue >= 60) {
+                 irpBadgeClass = 'bg-warning';
+                 irpCategory = 'C';
+             } else if (irpScoreValue >= 45) {
+                 irpBadgeClass = 'bg-danger';
+                 irpCategory = 'D';
+             } else {
+                 irpBadgeClass = 'bg-danger';
+                 irpCategory = 'E';
+             }
+             
+             document.getElementById('irp-header-badge').className = `badge ${irpBadgeClass} me-3`;
+             document.getElementById('irp-header-badge').innerHTML = `<i class="fas fa-shield-alt me-1"></i> IRP: ${irpScoreValue} (${irpCategory})`;
+         });
+
+        // Chart per sostenibilità debito
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('debtSustainabilityChart').getContext('2d');
+            const debtSustainabilityChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['PFN/EBITDA', 'Leva (D/E)', 'DSCR', 'Autonomia', 'Liquidità', 'CFO/Ricavi'],
+                    datasets: [{
+                        label: '2023',
+                        data: [90, 100, 0, 80, 90, 70],
+                        borderColor: 'rgba(54, 162, 235, 0.8)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderWidth: 2
+                    }, {
+                        label: '2024',
+                        data: [100, 100, 100, 85, 95, 60],
+                        borderColor: 'rgba(75, 192, 192, 0.8)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            beginAtZero: true,
+                            ticks: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        });
+
+        function printDocument() {
+            window.print();
+        }
+
+        function logout() {
+            window.location.href = "../index.html";
+        }
+     </script>
+<scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+<script src="../js/bundle.js"></script>
+</body>
+</html>

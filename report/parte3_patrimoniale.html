@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Patrimoniale - ECO LIFE SRL | SCAN V9</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/print.css" rel="stylesheet" media="print">
+    <!-- Stili specifici eventuali -->
+</head>
+<body>
+
+<!-- Sidebar -->
+    <aside class="sidebar no-print">
+        <div class="sidebar-header"> <img src="../assets/img/logo_scan.png" alt="SCAN Logo" style="max-height: 40px;"> <h5>ECO LIFE SRL</h5> </div>
+        <ul class="sidebar-nav flex-grow-1">
+            <li class="nav-item"> <a class="nav-link" href="../dashboard_v2.html"> <i class="fas fa-tachometer-alt fa-fw"></i> Dashboard </a> </li>
+            <li class="nav-title">Analisi Dettagliata</li>
+            <li class="nav-item"> <a class="nav-link" href="parte1_sintesi.html"> <i class="fas fa-file-alt fa-fw"></i> Sintesi e Profilo </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte2_economico.html"> <i class="fas fa-balance-scale fa-fw"></i> Analisi Economica </a> </li>
+            <li class="nav-item"> <a class="nav-link active" href="parte3_patrimoniale.html"> <i class="fas fa-landmark fa-fw"></i> Analisi Patrimoniale </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte4_bancabilita.html"> <i class="fas fa-university fa-fw"></i> Bancabilità </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte5_circolante-flussi.html"> <i class="fas fa-sync-alt fa-fw"></i> Circolante e Flussi </a> </li>
+            <li class="nav-item"> <a class="nav-link" href="parte6_rischi-raccomandazioni.html"> <i class="fas fa-exclamation-triangle fa-fw"></i> Rischi e Azioni </a> </li>
+            <li class="nav-title">Approfondimenti</li>
+            <li class="nav-item"> <a class="nav-link" href="irp_dettaglio.html"> <i class="fas fa-shield-alt fa-fw"></i> Dettaglio IRP </a> </li>
+            <!-- Removed Bilancio Plus Link -->
+        </ul>
+        <div class="sidebar-footer"> <small>SCAN360 © <span id="currentYearSidebar"></span> Kitzanos</small> </div>
+    </aside>
+
+
+
+    <!-- Contenuto Principale Wrapper -->
+    <div class="main-wrapper">
+        <!-- Header Orizzontale -->
+        <header class="dashboard-header no-print">
+            <div class="header-title">
+                <h5 class="mb-0">Report Dettagliato: Analisi Patrimoniale</h5>
+                <p class="mb-0">ECO LIFE SRL | <span class="report-date">08 Agosto 2025</span></p>
+            </div>
+            <div class="header-controls d-flex align-items-center">
+                <span id="irp-header-badge" class="badge me-3"></span> <!-- Badge IRP -->
+                <button class="btn btn-sm btn-outline-secondary me-2 print-button" onclick="printDocument()"> <i class="fas fa-print"></i> Stampa </button>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false"> <i class="fas fa-user-circle me-1"></i> ECO LIFE SRL </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuButton"> <li><button class="dropdown-item" type="button" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</button></li> </ul>
+                </div>
+            </div>
+        </header>
+        <div class="container d-none d-print-block mt-4 mb-4">
+            <h1 class="text-center mb-0"><span class="company-name">ECO LIFE SRL</span></h1>
+            <p class="text-center mb-0">Report Dettagliato: Analisi Patrimoniale | <span class="report-date">08 Agosto 2025</span></p>
+            <hr>
+        </div>
+
+        <!-- Area Contenuto Specifico del Report -->
+        <div class="dashboard-container">
+
+            <!-- ================================================================ -->
+            <!-- CONTENUTO SPECIFICO PARTE 3 - V9 - Updated for ECO LIFE SRL -->
+            <!-- ================================================================ -->
+
+            <h2 class="section-title" id="patrimonial-analysis"><i class="fas fa-landmark me-2"></i>ANALISI PATRIMONIALE</h2>
+
+         <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">3.1 Analisi Patrimoniale</h5></div>
+            <div class="card-body">
+                <p>L'analisi della struttura patrimoniale di ECO LIFE SRL, azienda operante nel settore "Attività di consulenza informatica" (codice ATECO 62.02.10), evidenzia un profilo di equilibrio patrimoniale eccellente, caratterizzato da una struttura finanziaria solida e da indici di solidità complessivamente molto positivi, come dimostrato dai principali indicatori riportati nel Report Leanus.</p>
+
+                 <!-- Grafici Composizione Attivo e Passivo -->
+                 <div class="row mt-4">
+                     <div class="col-lg-6 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.1: Composizione Impieghi 2024 (%)</h6>
+                         <div class="chart-container" style="height: 300px;">
+                             <canvas id="assetsChart"></canvas> <!-- ID for report_init.js -->
+                         </div>
+                     </div>
+                     <div class="col-lg-6">
+                          <h6 class="text-center small">Grafico 3.2: Composizione Fonti 2024 (%)</h6>
+                          <div class="chart-container" style="height: 300px;">
+                              <canvas id="liabilitiesChart"></canvas> <!-- ID for report_init.js -->
+                          </div>
+                     </div>
+                 </div>
+
+                <h6 class="mt-4">Quadro di sintesi patrimoniale</h6>
+                <p class="small">Secondo il Report Commentato Leanus, al 12/2024 la situazione patrimoniale dell'azienda presenta i seguenti elementi chiave:</p>
+                <ul class="small">
+                    <li><strong>Patrimonio Netto</strong>: €224.971</li>
+                    <li><strong>Posizione Finanziaria Netta (PFN)</strong>: -€121.512 (liquidità netta)</li>
+                    <li><strong>Liquidità</strong>: €121.512</li>
+                    <li><strong>Leanus Score</strong>: "2 - Buono" con valore numerico pari a 18,47</li>
+                    <li><strong>Z-Score di Altman</strong>: 17,42</li>
+                    <li><strong>Probabilità di Default (MCC)</strong>: 1,02%, FASCIA "2"</li>
+                </ul>
+                <p class="small">La valutazione complessiva fornita da Leanus classifica l'azienda nella categoria "STAR", indicando che "l'azienda cresce a ritmi elevati e al contempo mantiene un buon equilibrio patrimoniale".</p>
+            </div>
+        </div>
+
+         <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">3.2 Stato Patrimoniale Riclassificato (triennio)</h5></div>
+            <div class="card-body">
+                 <!-- Updated Table Data for ECO LIFE SRL -->
+                 <div class="table-responsive">
+                     <table class="table table-sm table-striped table-hover">
+                         <thead class="table-light">
+                             <tr><th>Stato Patrimoniale (€)</th><th class="text-end">31/12/2022</th><th class="text-end">%</th><th class="text-end">31/12/2023</th><th class="text-end">%</th><th class="text-end">31/12/2024</th><th class="text-end">%</th></tr>
+                         </thead>
+                         <tbody>
+                             <tr class="fw-bold"><td>IMPIEGHI</td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td></tr>
+                             <tr><td>Attivo Fisso Netto</td><td class="text-end">3.191</td><td class="text-end">0,5%</td><td class="text-end">4.149</td><td class="text-end">1,2%</td><td class="text-end">15.808</td><td class="text-end">1,6%</td></tr>
+                             <tr><td>Immobilizzazioni materiali</td><td class="text-end">3.191</td><td class="text-end">0,5%</td><td class="text-end">4.149</td><td class="text-end">1,2%</td><td class="text-end">15.808</td><td class="text-end">1,6%</td></tr>
+                             <tr><td>Immobilizzazioni immateriali</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Immobilizzazioni finanziarie</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Capitale Circolante</td><td class="text-end">681.444</td><td class="text-end">99,5%</td><td class="text-end">335.024</td><td class="text-end">98,8%</td><td class="text-end">971.945</td><td class="text-end">98,4%</td></tr>
+                             <tr><td>Magazzino</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Crediti commerciali</td><td class="text-end">217.055</td><td class="text-end">31,7%</td><td class="text-end">7.473</td><td class="text-end">2,2%</td><td class="text-end">637.109</td><td class="text-end">64,5%</td></tr>
+                             <tr><td>Altri Crediti</td><td class="text-end">428.860</td><td class="text-end">62,6%</td><td class="text-end">232.490</td><td class="text-end">68,5%</td><td class="text-end">213.324</td><td class="text-end">21,6%</td></tr>
+                             <tr><td>Liquidità</td><td class="text-end">35.529</td><td class="text-end">5,2%</td><td class="text-end">95.061</td><td class="text-end">28,0%</td><td class="text-end">121.512</td><td class="text-end">12,3%</td></tr>
+                             <tr class="table-primary fw-bold"><td>Totale Attivo</td><td class="text-end">684.635</td><td class="text-end">100,0%</td><td class="text-end">339.173</td><td class="text-end">100,0%</td><td class="text-end">987.753</td><td class="text-end">100,0%</td></tr>
+                         </tbody>
+                         <tbody>
+                             <tr class="fw-bold"><td>FONTI</td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td><td class="text-end"></td></tr>
+                             <tr><td>Patrimonio Netto</td><td class="text-end">72.998</td><td class="text-end">10,7%</td><td class="text-end">109.760</td><td class="text-end">32,4%</td><td class="text-end">224.971</td><td class="text-end">22,8%</td></tr>
+                             <tr><td>Capitale sociale</td><td class="text-end">50.000</td><td class="text-end">7,3%</td><td class="text-end">50.000</td><td class="text-end">14,7%</td><td class="text-end">50.000</td><td class="text-end">5,1%</td></tr>
+                             <tr><td>Riserve</td><td class="text-end">7.938</td><td class="text-end">1,2%</td><td class="text-end">22.998</td><td class="text-end">6,8%</td><td class="text-end">59.760</td><td class="text-end">6,0%</td></tr>
+                             <tr><td>Utili portati a nuovo</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Utile d'esercizio</td><td class="text-end">15.060</td><td class="text-end">2,2%</td><td class="text-end">36.762</td><td class="text-end">10,8%</td><td class="text-end">115.211</td><td class="text-end">11,7%</td></tr>
+                             <tr><td>Passività consolidate</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">71</td><td class="text-end">0,0%</td><td class="text-end">903</td><td class="text-end">0,1%</td></tr>
+                             <tr><td>Debiti M/L termine</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Fondi</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">71</td><td class="text-end">0,0%</td><td class="text-end">903</td><td class="text-end">0,1%</td></tr>
+                             <tr><td>Passività correnti</td><td class="text-end">611.637</td><td class="text-end">89,3%</td><td class="text-end">229.342</td><td class="text-end">67,6%</td><td class="text-end">761.879</td><td class="text-end">77,1%</td></tr>
+                             <tr><td>Debiti Fornitori</td><td class="text-end">593.006</td><td class="text-end">86,6%</td><td class="text-end">203.099</td><td class="text-end">59,9%</td><td class="text-end">690.547</td><td class="text-end">69,9%</td></tr>
+                             <tr><td>Debiti finanziari BT</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td><td class="text-end">0</td><td class="text-end">0,0%</td></tr>
+                             <tr><td>Altri Debiti</td><td class="text-end">18.631</td><td class="text-end">2,7%</td><td class="text-end">26.243</td><td class="text-end">7,7%</td><td class="text-end">71.332</td><td class="text-end">7,2%</td></tr>
+                             <tr class="table-primary fw-bold"><td>Totale Passivo</td><td class="text-end">684.635</td><td class="text-end">100,0%</td><td class="text-end">339.173</td><td class="text-end">100,0%</td><td class="text-end">987.753</td><td class="text-end">100,0%</td></tr>
+                         </tbody>
+                     </table>
+                 </div>
+            </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">3.3 Struttura degli Investimenti</h5></div>
+             <div class="card-body">
+                 <h6 class="mt-1">Analisi della composizione degli investimenti</h6>
+                 <p class="small">Nel triennio 2022-2024, la struttura degli investimenti di ECO LIFE SRL mostra le seguenti caratteristiche:</p>
+                 <ul class="small">
+                    <li><strong>Attivo Fisso Netto</strong>: In significativo aumento, passando da €3.191 nel 2022 a €15.808 nel 2024, con un incremento del 395,4%. L'incidenza sul totale attivo è aumentata dallo 0,5% all'1,6%.</li>
+                    <li><strong>Immobilizzazioni materiali</strong>: Al 2024 ammontano a €15.808, rappresentando il 100% delle immobilizzazioni totali.</li>
+                    <li><strong>Immobilizzazioni immateriali e finanziarie</strong>: Non presenti nel triennio analizzato.</li>
+                    <li><strong>Capitale Circolante</strong>: Rappresenta la componente predominante dell'attivo (98,4% nel 2024), tipico per un'azienda di consulenza informatica con un modello di business "asset-light".</li>
+                    <li><strong>Crediti commerciali</strong>: In forte crescita, passando da €217.055 nel 2022 a €637.109 nel 2024, con un incremento straordinario rispetto al 2023 (+8.425,5%).</li>
+                 </ul>
+                 
+                 <div class="row mt-4">
+                    <div class="col-lg-7 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.3: Evoluzione Struttura Impieghi (€000)</h6>
+                         <div class="chart-container" style="height: 350px;">
+                             <canvas id="investmentsStructureChart"></canvas> <!-- ID for report_init.js -->
+                         </div>
+                    </div>
+                     <div class="col-lg-5">
+                         <h6 class="mt-1">Analisi Componenti chiave del Capitale Circolante:</h6>
+                         <ul class="small list-unstyled">
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-success me-2"><i class="fas fa-file-invoice-dollar"></i></span><strong>Crediti Clienti:</strong> €637.109 (200 gg), tempi molto elevati rispetto ai benchmark di settore (60-75 gg).</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-info me-2"><i class="fas fa-boxes"></i></span><strong>Rimanenze:</strong> €0 (0 gg), coerente con il modello di business basato su servizi di consulenza.</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-warning me-2"><i class="fas fa-file-invoice"></i></span><strong>Debiti Fornitori:</strong> €690.547 (262 gg), tempi di pagamento significativamente superiori ai benchmark.</li>
+                             <li class="mb-2"><span class="icon-circle icon-circle-sm bg-icon-danger me-2"><i class="fas fa-coins"></i></span><strong>Liquidità:</strong> €121.512 (10,56% dei ricavi), valore eccellente e in crescita nel periodo.</li>
+                          </ul>
+                          
+                          <div class="alert alert-success p-2 mt-3">
+                              <p class="small mb-0"><i class="fas fa-check-circle me-2"></i>L'analisi del circolante evidenzia un ciclo complessivo di -62 giorni (DSO + DIO - DPO), che indica un'eccellente capacità di finanziamento tramite il ciclo operativo, con un effetto positivo sulla liquidità aziendale.</p>
+                          </div>
+                     </div>
+                 </div>
+             </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">3.4 Struttura delle Fonti</h5></div>
+              <div class="card-body">
+                 <h6 class="mt-1">Analisi della composizione delle fonti</h6>
+                 <p class="small">Nel triennio 2022-2024, la struttura delle fonti di finanziamento di ECO LIFE SRL presenta le seguenti caratteristiche:</p>
+                 <ul class="small">
+                    <li><strong>Patrimonio Netto</strong>: In forte crescita, passando da €72.998 nel 2022 a €224.971 nel 2024, con un incremento del 208,2%. La sua incidenza sul totale delle fonti è aumentata dal 10,7% al 22,8%.</li>
+                    <li><strong>Capitale Sociale</strong>: Rimasto stabile a €50.000, rappresentando il 22,2% del patrimonio netto nel 2024.</li>
+                    <li><strong>Riserve e Utili</strong>: Ammontano a €174.971, costituendo il 77,8% del patrimonio netto, con un utile d'esercizio 2024 di €115.211 (+213,4% rispetto al 2023).</li>
+                    <li><strong>Posizione Finanziaria Netta</strong>: Negativa (liquidità netta) per €121.512 nel 2024, in miglioramento del 27,8% rispetto al 2023.</li>
+                    <li><strong>Debiti finanziari</strong>: Totalmente assenti nel triennio analizzato, evidenziando un modello di business in grado di autofinanziarsi.</li>
+                 </ul>
+                 
+                 <div class="row">
+                    <div class="col-lg-6 mb-3 mb-lg-0">
+                         <h6 class="text-center small">Grafico 3.4: Evoluzione Fonti 2022-2024 (%)</h6>
+                         <div class="chart-container" style="height: 300px;">
+                             <canvas id="equityCompositionChart"></canvas> <!-- ID for report_init.js -->
+                         </div>
+                         <h6 class="mt-3">Evoluzione dell'equilibrio delle fonti:</h6>
+                          <ul class="small list-unstyled">
+                             <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Crescita del patrimonio netto</strong>: Incremento del 105,0% rispetto al 2023, indicativo di un'ottima capacità di autofinanziamento.</li>
+                             <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Assenza di leva finanziaria</strong>: Il rapporto D/E pari a 0,00 indica un'assenza totale di indebitamento finanziario.</li>
+                             <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Forte crescita dell'utile</strong>: L'utile netto 2024 (€115.211) rappresenta il 51,2% del patrimonio netto, con un ROE del 51,21%.</li>
+                          </ul>
+                    </div>
+                     <div class="col-lg-6">
+                        <h6 class="text-center small">Grafico 3.5: Evoluzione Liquidità e PFN (€000)</h6>
+<div class="chart-container" style="height: 300px;">
+    <canvas id="financialDebtChart"></canvas>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('financialDebtChart').getContext('2d');
+        
+        // Dati per il grafico
+        const data = {
+            labels: ["2022", "2023", "2024"],
+            datasets: [
+                { 
+                    label: "Debiti Finanziari", 
+                    data: [0, 0, 0], 
+                    backgroundColor: "rgba(220, 53, 69, 0.7)",
+                    type: "bar",
+                    yAxisID: 'y'
+                },
+                { 
+                    label: "Liquidità", 
+                    data: [35.529, 95.061, 121.512], 
+                    backgroundColor: "rgba(34, 139, 34, 0.7)",
+                    type: "bar",
+                    yAxisID: 'y'
+                },
+                { 
+                    label: "PFN", 
+                    data: [-35.529, -95.061, -121.512], 
+                    type: "line",
+                    borderColor: "rgba(255, 140, 0, 1)",
+                    backgroundColor: "transparent",
+                    yAxisID: 'y',
+                    borderWidth: 2,
+                    pointBackgroundColor: "rgba(255, 140, 0, 1)",
+                    fill: false
+                }
+            ]
+        };
+        
+        // Opzioni per il grafico
+        const options = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 12, padding: 15, font: { size: 11 } }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    titleFont: { weight: 'bold', size: 13 },
+                    bodyFont: { size: 12 },
+                    padding: 10,
+                    cornerRadius: 4,
+                    displayColors: true,
+                    boxPadding: 4,
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) label += ': ';
+                            let value = context.parsed.y;
+                            return label + '€' + value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                },
+                y: {
+                    grid: { color: '#e0e0e0', borderDash: [2, 3] },
+                    ticks: { 
+                        font: { size: 11 },
+                        callback: function(value) {
+                            return '€' + (value/1000).toFixed(0) + 'K';
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Valori in €000',
+                        font: { size: 10 }
+                    }
+                }
+            },
+            animation: { duration: 400 }
+        };
+        
+        // Creazione del grafico
+        new Chart(ctx, {
+            type: 'bar',
+            data: data,
+            options: options
+        });
+    });
+</script>
+                          <h6 class="mt-3">Costo del capitale e del debito:</h6>
+                           <ul class="small list-unstyled">
+                              <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Oneri Finanziari</strong>: €3.132 (0,27% dei Ricavi), nonostante l'assenza di debiti finanziari, probabilmente relativi a commissioni bancarie.</li>
+                              <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Rendimento del Capitale Proprio (ROE)</strong>: 51,21% nel 2024, in crescita rispetto al 33,49% del 2023.</li>
+                              <li class="mb-1"><i class="fas fa-arrow-circle-right text-primary me-1"></i> <strong>Rendimento del Capitale Investito (ROI)</strong>: 175,03% nel 2024, valore straordinariamente elevato che indica un'eccezionale efficienza operativa.</li>
+                           </ul>
+                     </div>
+                 </div>
+              </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+             <div class="card-header"><h5 class="mb-0">3.5 Posizione Finanziaria Netta</h5></div>
+             <div class="card-body">
+                 <h6 class="mt-1">Evoluzione della PFN</h6>
+                 <p class="small">La Posizione Finanziaria Netta di ECO LIFE SRL presenta una liquidità netta in costante crescita nel triennio:</p>
+                 
+                 <div class="row">
+                    <div class="col-lg-7 mb-3 mb-lg-0">
+                         <h6 class="mt-1">Tabella 3.5: Analisi PFN 2022-2024 (€)</h6>
+                         <!-- Updated Table Data for ECO LIFE SRL -->
+                         <div class="table-responsive">
+                             <table class="table table-sm table-striped table-hover">
+                                 <thead>
+                                     <tr><th>Componenti PFN (€)</th><th class="text-end">31/12/2022</th><th class="text-end">31/12/2023</th><th class="text-end">31/12/2024</th></tr>
+                                 </thead>
+                                 <tbody>
+                                     <tr><td>Debiti finanziari M/L Termine</td><td class="text-end">0</td><td class="text-end">0</td><td class="text-end">0</td></tr>
+                                     <tr><td>Debiti finanziari Breve Termine</td><td class="text-end">0</td><td class="text-end">0</td><td class="text-end">0</td></tr>
+                                     <tr><td>Totale Debiti Finanziari</td><td class="text-end">0</td><td class="text-end">0</td><td class="text-end">0</td></tr>
+                                     <tr><td>Liquidità</td><td class="text-end">(35.529)</td><td class="text-end">(95.061)</td><td class="text-end">(121.512)</td></tr>
+                                     <tr class="fw-bold"><td>PFN</td><td class="text-end">-35.529</td><td class="text-end">-95.061</td><td class="text-end">-121.512</td></tr>
+                                 </tbody>
+                             </table>
+                         </div>
+                         
+                         <h6 class="mt-4">Indicatori di sostenibilità del debito</h6>
+                         <p class="small">Il Report fornisce i seguenti indicatori chiave per valutare la sostenibilità del debito:</p>
+                         <ul class="small">
+                            <li><strong>PFN/EBITDA</strong>: -0,66, valore eccellente (PFN negativa, liquidità netta).</li>
+                            <li><strong>PFN/Patrimonio Netto</strong>: -0,54, indicando una liquidità netta pari al 54% del patrimonio netto.</li>
+                            <li><strong>EBITDA/Oneri Finanziari</strong>: 57,82, indicando un'eccezionale capacità di copertura degli oneri finanziari.</li>
+                            <li><strong>Debt-to-Equity ratio (Leva Finanziaria)</strong>: 0,00, valore ottimale che segnala assenza di indebitamento finanziario.</li>
+                         </ul>
+                    </div>
+                     <div class="col-lg-5">
+                         <h6 class="text-center small">Grafico 3.6: Evoluzione PFN 2022-2024</h6>
+                          <div class="chart-container" style="height: 300px;">
+                             <canvas id="pfnTrendChart"></canvas>
+                         </div>
+                         <h6 class="mt-3">Indicatori di Solidità:</h6>
+                         <ul class="small list-unstyled">
+                             <li class="mb-2"><i class="fas fa-check-circle text-success me-1"></i> <strong>PFN</strong>: -€121.512 - liquidità netta significativa</li>
+                             <li class="mb-2"><i class="fas fa-check-circle text-success me-1"></i> <strong>Leva Finanziaria (D/E)</strong>: 0,00 - ottima (assenza di debito)</li>
+                             <li class="mb-2"><i class="fas fa-check-circle text-success me-1"></i> <strong>Turnover</strong>: 11,12 - eccellente efficienza</li>
+                             <li class="mb-2"><i class="fas fa-check-circle text-success me-1"></i> <strong>DSCR</strong>: 38,29 - eccellente (soglia minima: 1,0)</li>
+                             <li class="mb-2"><i class="fas fa-check-circle text-success me-1"></i> <strong>Liquidità/Ricavi</strong>: 10,56% - eccellente</li>
+                         </ul>
+                     </div>
+                 </div>
+             </div>
+         </div>
+
+         <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">3.6 Indici di Solidità Patrimoniale</h5></div>
+             <div class="card-body">
+                 <div class="table-responsive">
+                     <table class="table table-sm table-striped table-hover">
+                         <thead class="table-light"><tr><th>Indice</th><th>Formula</th><th class="text-end">31/12/2022</th><th class="text-end">31/12/2023</th><th class="text-end">31/12/2024</th><th>Valutazione</th></tr></thead>
+                         <tbody>
+                             <tr><td>Indice di Copertura delle Immobilizzazioni</td><td>PN / Immobilizzazioni</td><td class="text-end">22,88</td><td class="text-end">26,45</td><td class="text-end">14,23</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                             <tr><td>Leva Finanziaria (D/E)</td><td>Debiti Finanziari / PN</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td class="text-end">0,00</td><td><span class="status-badge bg-success">Ottima</span></td></tr>
+                             <tr><td>Autonomia Finanziaria</td><td>PN / Totale Passivo</td><td class="text-end">10,7%</td><td class="text-end">32,4%</td><td class="text-end">22,8%</td><td><span class="status-badge bg-warning">Migliorabile</span></td></tr>
+                             <tr><td>PFN/EBITDA</td><td>PFN / EBITDA</td><td class="text-end">-1,52</td><td class="text-end">n.a.</td><td class="text-end">-0,66</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                             <tr><td>ROI</td><td>EBIT / CIN</td><td class="text-end">61,86%</td><td class="text-end">-2.623,05%</td><td class="text-end">175,03%</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                             <tr><td>Turnover</td><td>Ricavi / CIN</td><td class="text-end">23,47</td><td class="text-end">57,24</td><td class="text-end">11,12</td><td><span class="status-badge bg-success">Eccellente</span></td></tr>
+                         </tbody>
+                     </table>
+                 </div>
+                 
+                 <h6 class="mt-3">Interpretazione degli Indici</h6>
+                 <div class="row mt-3 small">
+                     <div class="col-md-6 mb-2"><i class="fas fa-check text-success me-1"></i><strong>Indice di Copertura delle Immobilizzazioni (14,23):</strong> Valore eccezionalmente elevato, molto superiore alla soglia critica di 1,0. Il patrimonio netto copre le immobilizzazioni oltre 14 volte.</div>
+                     <div class="col-md-6 mb-2"><i class="fas fa-check text-success me-1"></i><strong>Leva Finanziaria (0,00):</strong> Valore ottimale che indica assenza totale di indebitamento finanziario, con conseguente eliminazione del rischio finanziario.</div>
+                     <div class="col-md-6 mb-2"><i class="fas fa-exclamation text-warning me-1"></i><strong>Autonomia Finanziaria (22,8%):</strong> Leggermente sotto la soglia ottimale del 30%, ma in significativo miglioramento rispetto al 2022 (10,7%).</div>
+                     <div class="col-md-6 mb-2"><i class="fas fa-check text-success me-1"></i><strong>PFN/EBITDA (-0,66):</strong> Valore eccellente, indicativo di una posizione di liquidità netta pari al 66% dell'EBITDA annuale.</div>
+                     <div class="col-md-6 mb-2"><i class="fas fa-check text-success me-1"></i><strong>ROI (175,03%):</strong> Valore straordinariamente elevato che indica un'eccezionale redditività del capitale investito.</div>
+                     <div class="col-md-6 mb-2"><i class="fas fa-check text-success me-1"></i><strong>Turnover (11,12):</strong> Eccellente efficienza nell'utilizzo del capitale, con capacità di generare ricavi 11,12 volte superiori al capitale investito.</div>
+                 </div>
+             </div>
+        </div>
+
+        <div class="card mb-4 report-section">
+            <div class="card-header"><h5 class="mb-0">3.7 Punti di Forza e Debolezza con Proposte di Miglioramento</h5></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped table-hover">
+                        <thead class="table-light">
+                            <tr><th>Situazione attuale</th><th>Azione suggerita</th><th>Effetti previsti</th><th>Impatto quantitativo/costo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Elevata concentrazione dei crediti commerciali</strong> (64,5% del totale attivo)</td>
+                                <td>Implementazione di un sistema strutturato di credit management con policy di affidamento e monitoraggio</td>
+                                <td>Riduzione dell'esposizione creditizia e miglioramento dei tempi di incasso</td>
+                                <td>Riduzione DSO da 200 a 120 giorni (-40%) / Liberazione di liquidità: circa €265.000 / Costo implementazione: €15.000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tempi di pagamento fornitori molto dilatati</strong> (262 giorni)</td>
+                                <td>Rinegoziazione dei termini di pagamento con i principali fornitori e sviluppo di partnership strategiche</td>
+                                <td>Normalizzazione dei rapporti commerciali e miglioramento della reputazione aziendale</td>
+                                <td>Riduzione DPO a 180 giorni / Incremento fabbisogno di liquidità: circa €235.000 / Costo: €0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Limitati investimenti in immobilizzazioni</strong> (1,6% del totale attivo)</td>
+                                <td>Sviluppo di un piano di investimenti in tecnologie proprietarie e piattaforme digitali innovative</td>
+                                <td>Rafforzamento del vantaggio competitivo e creazione di barriere all'ingresso</td>
+                                <td>Investimento target: €100.000 / ROI atteso: 35% / Payback period: 3 anni</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eccessiva liquidità non investita</strong> (€121.512)</td>
+                                <td>Valutazione di opportunità di investimento a breve termine con rendimenti superiori alla giacenza in conto</td>
+                                <td>Ottimizzazione della gestione della tesoreria e incremento dei proventi finanziari</td>
+                                <td>Investimento di €80.000 in strumenti a basso rischio / Rendimento atteso: 2,5-3,0% / Proventi annui: €2.000-2.400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Autonomia finanziaria migliorabile</strong> (PN/Totale Passivo: 22,8%)</td>
+                                <td>Capitalizzazione di parte dell'utile di esercizio e/o apporto di nuovo capitale</td>
+                                <td>Rafforzamento della struttura patrimoniale e miglioramento degli indici di solidità</td>
+                                <td>Target PN/Totale Passivo: 35% / Incremento PN necessario: circa €120.000 / Fonte: capitalizzazione utili</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Struttura operativa leggera</strong> (2 dipendenti, costo personale 1,48% dei ricavi)</td>
+                                <td>Valutazione di un rafforzamento selettivo dell'organico per internalizzare competenze chiave</td>
+                                <td>Maggiore controllo sulla qualità dei servizi e riduzione della dipendenza da collaboratori esterni</td>
+                                <td>Incremento costo personale: €50.000-80.000 / Riduzione costi per servizi: €70.000-100.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card summary-card mb-4 report-section">
+             <div class="card-body">
+                 <h5 class="card-title"><i class="fas fa-check-circle text-primary me-2"></i>3.8 Conclusioni sull'Analisi Patrimoniale</h5>
+                 
+                 <p>L'analisi patrimoniale di ECO LIFE SRL evidenzia una società con un profilo finanziario peculiare, caratterizzato da un'elevata liquidità, assenza di indebitamento finanziario e una struttura degli investimenti fortemente orientata al capitale circolante, coerentemente con la natura del business di consulenza informatica.</p>
+                 
+                 <p>Il punto di forza principale è rappresentato dalla posizione finanziaria netta negativa (cassa netta) di €121.512, pari al 10,56% dei ricavi, che conferisce all'azienda un'importante riserva di liquidità per affrontare eventuali tensioni di cassa o opportunità di investimento. Questo elemento, combinato con l'eccezionale redditività (ROE 51,21%, ROI 175,03%), evidenzia un modello di business altamente efficiente nella generazione di valore.</p>
+                 
+                 <p>Tuttavia, emergono alcune aree di attenzione, in particolare la gestione del capitale circolante. L'elevata concentrazione dei crediti commerciali (64,5% del totale attivo) e i tempi di incasso dilatati (200 giorni) rappresentano un rischio potenziale di liquidità, compensato attualmente dai lunghi tempi di pagamento ai fornitori (262 giorni). Questa situazione, sebbene generi un ciclo del circolante negativo (-62 giorni) favorevole in termini di fabbisogno finanziario, potrebbe non essere sostenibile nel lungo periodo.</p>
+                 
+                 <p class="mb-0">L'Indice di Rischio Ponderato (IRP) calcolato secondo il framework metodologico Kitzanos è pari a 86,56/100, collocando ECO LIFE SRL nella fascia di rischio "BASSO". Questo punteggio conferma la solidità complessiva dell'azienda e le buone prospettive di sostenibilità finanziaria nel medio-lungo termine.</p>
+             </div>
+         </div>
+
+            <!-- ================================================================ -->
+            <!-- FINE CONTENUTO SPECIFICO PARTE 3 -->
+            <!-- ================================================================ -->
+
+        </div> <!-- /dashboard-container -->
+
+        <!-- Footer Standard V2 (Nessuna modifica necessaria) -->
+        <footer class="footer no-print"> <div class="container-fluid px-4"> <div class="row align-items-center"> <div class="col-md-6 text-center text-md-start mb-2 mb-md-0"> SCAN360 © <span id="currentYearFooterReport"></span> </div> <div class="col-md-6 text-center text-md-end"> Powered by <a href="http://www.kitzanos.com" target="_blank" class="text-white fw-bold">Kitzanos Lab</a> <img src="../assets/img/logo_kitzanos.png" alt="Kitzanos Logo" class="ms-2"> </div> </div> </div> </footer>
+
+    </div> <!-- /main-wrapper -->
+
+    <!-- Script JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/charts_config.js"></script>
+    <script src="../js/report_init.js"></script>
+    <script src="../js/report_charts.js"></script>  <!-- Aggiungere questa riga -->
+<script src="../js/parte3_charts_fix.js"></script>  <!-- Aggiungere questa riga -->
+     <script>
+        document.getElementById('currentYearSidebar').textContent = new Date().getFullYear();
+        document.getElementById('currentYearFooterReport').textContent = new Date().getFullYear();
+
+         // Script aggiornamento badge IRP header (Updated for ECO LIFE SRL)
+         document.addEventListener('DOMContentLoaded', function() {
+             const irpScoreValue = 86.56; // IRP Value for ECO LIFE SRL
+             const irpHeaderBadge = document.getElementById('irp-header-badge');
+             if(irpHeaderBadge) {
+                 let badgeClass = 'bg-warning'; // Medio rischio
+                 if (irpScoreValue >= 71) badgeClass = 'bg-success'; // Basso
+                 else if (irpScoreValue < 51) badgeClass = 'bg-danger'; // Alto
+                 irpHeaderBadge.className = `badge ${badgeClass} me-3`;
+                 irpHeaderBadge.textContent = `IRP: ${irpScoreValue.toFixed(1)}`;
+             }
+
+              // Ensure logout function is defined
+             if (typeof logout !== 'function') {
+                 window.logout = function() {
+                    console.log("Logout action triggered (placeholder)");
+                }
+             }
+             // Ensure print function is defined
+             if (typeof printDocument !== 'function') {
+                window.printDocument = function() {
+                    window.print();
+                }
+             }
+         });
+    </script>
+    <scan-chat data-bot-id="77e2fdad-04a4-4365-bffb-8e9c0fa0c504"></scan-chat>
+    <script src="../js/bundle.js"></script>
+</body>
+</html>
